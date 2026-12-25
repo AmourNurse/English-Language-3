@@ -221,6 +221,7 @@ let LEC = {}, BY = {};
 const CORE = l => l!=='final' && l!=='mock' && l!=='dr';
 function buildIndex(){ LEC = {}; BY = {}; DATA.lectures.forEach(l => LEC[l.id] = l); DATA.items.forEach(i => (BY[i.lec] = BY[i.lec] || []).push(i)); }
 const KINDNAME = {mcq:'Multiple choice', tf:'True / false', ord:'Ordering', mat:'Matching', essay:'Essay'};
+const GROUP_LABELS = {};
 const LS = 'amour.eng3.v1';
 const DATA_V = '20261219h';
 
@@ -250,6 +251,11 @@ function savePos(){
 /* ---- per-question wrong record, per lecture ---- */
 const AYAT = [{"t": "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", "c": "سورة طه · الآية ١١٤"}, {"t": "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾", "c": "سورة المجادلة · الآية ١١"}, {"t": "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", "c": "سورة الشرح · الآيتان ٥-٦"}, {"t": "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾", "c": "سورة الطلاق · الآيتان ٢-٣"}];
 const LSW = LS + '.wrong';
+const LSO = LS + '.opened';
+function openedAll(){ try{ return JSON.parse(localStorage.getItem(LSO)||'[]')||[]; }catch(e){ return []; } }
+function markOpened(lec){ try{ if(!lec) return; const a=openedAll(); if(!a.includes(lec)){ a.push(lec); localStorage.setItem(LSO, JSON.stringify(a)); } }catch(e){} }
+function wasOpened(lec){ return openedAll().includes(lec); }
+function badgeCount(lec){ return wasOpened(lec) ? wrongCount(lec) : 0; }
 function wrongAll(){ try{ return JSON.parse(localStorage.getItem(LSW)||'{}') || {}; }catch(e){ return {}; } }
 function markWrong(it, isWrong){
   if(!it || it.k==='essay') return;
@@ -292,14 +298,23 @@ function beep(ok){
 
 function pageLabel(p){
   const t = String(p).trim();
+  if(!/\d/.test(t)) return t;
   if(t.startsWith('قبل صفحة')) return 'before p. ' + t.replace('قبل صفحة','').trim();
   return /[-,]/.test(t) ? 'pp. ' + t : 'p. ' + t;
 }
 
 function renderHome(){
   const list = el('lecList'); list.innerHTML='';
+  let _g = null;
   TOC.forEach(t=>{
     if(t.final||t.mock) return;
+    if(t.group && t.group!==_g){
+      _g = t.group;
+      const gh=document.createElement('div');
+      gh.style.cssText='margin:18px 0 10px;padding:11px 12px;border-radius:12px;background:var(--chip);color:var(--brand);font-weight:800;font-size:15px;text-align:center;border:1px solid var(--line);line-height:1.5';
+      gh.innerHTML = GROUP_LABELS[t.group] || t.group;
+      list.appendChild(gh);
+    }
     const l = LEC[t.id];
     const wrap=document.createElement('div'); wrap.className='lecwrap';
     const b=document.createElement('button'); b.className='lec'; b.dataset.lec=t.id;
@@ -318,7 +333,7 @@ function renderHome(){
         (dbp?`<span class="best" dir="rtl">أفضل ${dbp}%</span>`:'')+`<span class="c">${l.count}</span>`;
       b.onclick = ()=> openLecture(activeMode, t.id);
       wrap.appendChild(b);
-      const dwc = wrongCount(t.id);
+      const dwc = badgeCount(t.id);
       if(dwc){
         const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry=t.id;
         rb.title='حل الأسئلة اللي غلطت فيها في بنك الدكتوره';
@@ -334,7 +349,7 @@ function renderHome(){
       (bp?`<span class="best" dir="rtl">أفضل ${bp}%</span>`:'')+`<span class="c">${l.count}</span>`;
     b.onclick = ()=> openLecture(activeMode, t.id);
     wrap.appendChild(b);
-    const wc = wrongCount(t.id);
+    const wc = badgeCount(t.id);
     if(wc){
       const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry=t.id;
       rb.title='حل الأسئلة اللي غلطت فيها في المحاضرة دي';
@@ -361,7 +376,7 @@ function renderHome(){
       (fbp?`<span class="best" dir="rtl">أفضل ${fbp}%</span>`:'')+`<span class="c">${fin.count}</span>`;
     fb.onclick = ()=> openLecture(activeMode, 'final');
     fw.appendChild(fb);
-    const fwc = wrongCount('final');
+    const fwc = badgeCount('final');
     if(fwc){
       const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry='final';
       rb.title='حل الأسئلة اللي غلطت فيها في الفاينال';
@@ -382,7 +397,7 @@ function renderHome(){
       (mbp?`<span class="best" dir="rtl">أفضل ${mbp}%</span>`:'')+`<span class="c">${mk.count}</span>`;
     mb.onclick = ()=> openLecture(activeMode, 'mock');
     mw.appendChild(mb);
-    const mwc = wrongCount('mock');
+    const mwc = badgeCount('mock');
     if(mwc){
       const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry='mock';
       rb.title='حل الأسئلة اللي غلطت فيها في الامتحان التجريبي';
@@ -409,6 +424,7 @@ function queueFor(mode, lec){
 }
 
 function start(mode, lec){
+  if(lec && lec!=='all' && mode!=='retry') markOpened(lec);
   const q = queueFor(mode, lec);
   if(!q.length){ toast(mode==='retry' ? 'مفيش أسئلة غلطت فيها هنا — كل حاجة صح' : 'Nothing in this lecture for that mode'); return; }
   const mins = (lec==='final'||lec==='mock') ? 120 : (S.examMinutes||30);
