@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Amour · English Grammar</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#17201c; --muted:#6b7a72; --line:#e3e1da;
+  --brand:#1f4d3d; --brand-2:#2f6b53; --ok:#1f6b45; --ok-bg:#e7f2ea; --bad:#a4322a; --bad-bg:#fbeceb;
+  --warn:#b45309; --chip:#efeee8; --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.05);
+}
+html[data-theme="dark"]{
+  --bg:#101614; --card:#17201d; --ink:#e8eee9; --muted:#93a39a; --line:#26332d;
+  --brand:#7fb59a; --brand-2:#5d9b7e; --ok:#8fd6ae; --ok-bg:#17301f; --bad:#f0a49e; --bad-bg:#33191a;
+  --warn:#e0a15a; --chip:#22302a; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic","Segoe UI Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 96px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand{font-weight:800;letter-spacing:-.4px;font-size:22px}
+.brand span{color:var(--brand)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer;line-height:1}
+.iconbtn[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+.spacer{flex:1}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
+.mode b{font-size:15px}
+.mode small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.mode:hover{border-color:var(--brand)}
+.lec{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;margin-bottom:8px;color:var(--ink);box-shadow:var(--shadow)}
+.lec .no{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+html[data-theme="dark"] .lec .no{color:#0d1512}
+.lec .t{flex:1;min-width:0}
+.lec .t b{display:block;font-size:14.5px;line-height:1.3}
+.lec .t small{color:var(--muted);font-size:12px}
+.lec .c{font-size:12px;color:var(--muted);white-space:nowrap}
+.lec .pg{font-size:11px;color:var(--brand);background:var(--chip);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bar .meta{font-size:13px;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand);font-size:14px;background:var(--chip);padding:4px 10px;border-radius:999px}
+.timer[data-low="1"]{color:var(--bad);background:var(--bad-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;color:var(--muted)}
+.qhead .n{background:var(--brand);color:#fff;border-radius:7px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
+html[data-theme="dark"] .qhead .n{color:#0d1512}
+.chip{background:var(--chip);border-radius:999px;padding:2px 9px}
+.flag{background:#f6e7c8;color:#7a5200;border-radius:999px;padding:2px 9px}
+.qtext{font-size:17px;font-weight:650;line-height:1.4;margin:0 0 12px}
+.arline{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--chip);direction:rtl;text-align:right;font-size:15px;line-height:1.7}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.4}
+.opt .l{font-weight:700;color:var(--muted);min-width:14px}
+.opt[data-state="ok"]{background:var(--ok-bg);border-color:var(--ok)}
+.opt[data-state="bad"]{background:var(--bad-bg);border-color:var(--bad)}
+.opt[data-state="pick"]{border-color:var(--brand)}
+.opt:disabled{cursor:default;opacity:.95}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer}
+html[data-theme="dark"] .btn{color:#0d1512}
+.btn.ghost{background:transparent;color:var(--brand)}
+html[data-theme="dark"] .btn.ghost{color:var(--brand);border-color:var(--brand)}
+.iconbtn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.beats{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);direction:rtl;text-align:right;font-size:14.5px}
+.beat{margin-bottom:7px}
+.beat b{color:var(--brand)}
+.beat.w b{color:var(--warn)}
+.ansbox{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;margin-inline-start:6px}
+html[data-theme="dark"] .ansbox{color:#0d1512}
+.steps{list-style:none;padding:0;margin:0 0 10px}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;font-size:15px}
+.steps li[data-pick="1"]{border-color:var(--brand);background:var(--ok-bg)}
+.steps li .pos{font-weight:700;color:var(--brand);min-width:18px}
+.steps li[data-state="ok"]{background:var(--ok-bg);border-color:var(--ok)}
+.steps li[data-state="bad"]{background:var(--bad-bg);border-color:var(--bad)}
+table.match{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+table.match td,table.match th{border:1px solid var(--line);padding:8px;vertical-align:top}
+table.match th{background:var(--chip);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+select{width:100%;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.essay-en{background:var(--chip);border-inline-start:3px solid var(--brand);border-radius:10px;padding:11px 13px;font-size:15px;margin:10px 0}
+.pts{margin:10px 0 0;padding-inline-start:22px}
+.pts li{margin-bottom:9px}
+.pt{display:block;font-size:14.5px;line-height:1.5}
+.pta{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:2px}
+.trick{margin-top:12px;background:var(--ok-bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.trick b{color:var(--brand)}
+.mot{margin:14px auto 0;max-width:520px;text-align:center;font-size:14.5px;line-height:1.7;color:var(--ink);background:var(--ok-bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.lec.mock{border-color:var(--brand);border-style:dashed}
+.lec.drbank{border-color:var(--brand);background:var(--chip)}
+.res{text-align:center;padding:26px 16px}
+.res .big{font-size:46px;font-weight:800;color:var(--brand);line-height:1}
+.res .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.list{margin-top:16px;text-align:left}
+.wrongitem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;background:var(--card)}
+.wrongitem b{color:var(--bad)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.toast.show{opacity:1}
+.footnote{color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.5}
+.hidden{display:none !important}
+.lecwrap{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.lecwrap .lec{margin-bottom:0;flex:1}
+.lecRetry{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--card);border:1px solid var(--warn);color:var(--warn);border-radius:14px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;box-shadow:var(--shadow);min-width:52px;padding:6px 10px}
+.lecRetry .n{font-size:16px;font-weight:800;line-height:1}
+.lecRetry:hover{background:var(--chip)}
+.lec .best{font-size:11px;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:2px 8px;white-space:nowrap;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(10,20,16,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal.hidden{display:none}
+.modalcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;max-width:420px;width:100%;box-shadow:var(--shadow);text-align:center}
+.modalcard b{display:block;font-size:17px;color:var(--brand);margin-bottom:6px}
+.modalcard .meta{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px}
+.modalcard .row{margin-top:0;flex-direction:column;align-items:stretch}
+.retrycard{margin-top:14px;border:1px solid var(--brand);background:var(--card);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.retrycard b{display:block;font-size:16px;color:var(--brand);margin-bottom:4px}
+.retrycard .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.retrycard .btn{font-size:15.5px;padding:12px 20px}
+.ayahcard{position:relative;margin-top:14px;padding:22px 20px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.ayahcard::before{content:"";position:absolute;inset:5px;border:1px solid var(--warn);border-radius:11px;opacity:.4;pointer-events:none}
+.ayahcard .verse{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:21px;line-height:2.1;font-weight:600;color:var(--brand);padding:0 6px}
+.ayahcard .cite{position:relative;display:inline-block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);direction:rtl;font-size:12.5px;color:var(--muted)}
+.duacard{position:relative;margin:14px auto 0;max-width:620px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center;box-shadow:var(--shadow)}
+.duacard .dua{position:relative;direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI Arabic",Georgia,serif;font-size:19px;line-height:2.15;font-weight:600;color:var(--brand);padding:0 4px}
+.duacard.top{margin:0 0 10px;padding:9px 11px;border-radius:13px;box-shadow:none}
+.duacard.home{margin:2px 0 14px;padding:11px 13px}
+.duacard.home .dua{font-size:16px;line-height:1.95;font-weight:600;color:var(--brand)}
+.duacard .dua.short{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:16px;line-height:1.9;font-weight:600;color:var(--muted)}
+.lec.final{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}
+.lec.locked{opacity:.5;cursor:default;box-shadow:none}
+.lec.locked:hover{border-color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Amour</div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="btnSound" title="Sound" aria-pressed="true"><//button>
+    <button class="iconbtn" id="btnTheme" title="Dark mode" aria-pressed="false"><//button>
+  </header>
+  <p dir="rtl" style="text-align:center;color:#1f4d3d;font-size:15px;margin:4px 0 8px;font-family:'Noto Naskh Arabic',system-ui,sans-serif">صلّوا على النبي ﷺ</p>
+  <p style="margin:2px 0 8px"><a href="index.html" style="color:#1f4d3d;font-weight:700;text-decoration:none;font-size:14px">← Vocabulary &amp; conversations</a></p>
+  <p class="sub">Grammar · <span dir="rtl">قواعد من ملفات د. رحاب — كل موضوع لوحده</span></p>
+  <p style="font-weight:700;color:#1f4d3d;font-size:15px;margin:-2px 0 12px">Amour English 3 — Grammar</p>
+
+  <section id="screen-home">
+    <div class="duacard home" id="homeDua" dir="rtl"><div class="dua">اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك، اللهم افتح عليّ فتوح العارفين، وعلّمني ما ينفعني، وانفعني بما علمتني، وذكّرني ما نسيت، ويسّر لي الإجابة، وارزقني التوفيق والسداد.</div></div>
+    <h2>Choose a mode</h2>
+    <div class="grid">
+      <button class="mode" data-mode="study"><b>Study</b><small>Answer, then see the reason straight away. Arabic translation on tap.</small></button>
+      <button class="mode" data-mode="exam"><b>Exam</b><small>Timer running, nothing revealed until you finish.</small></button>
+      <button class="mode" data-mode="reveal"><b>Reveal</b><small>The answer and the explanation are shown from the start.</small></button>
+      <button class="mode" data-mode="review"><b>Review flagged</b><small>Only the questions marked «راجعها» or «ناقص في الورق».</small></button>
+    </div>
+    <h2>Pick a lecture</h2>
+    <div id="lecList"></div>
+    <p class="footnote">الأسئلة مبنية على صفحات الكتاب اللي في المنهج بس، بترتيب الكتاب، وكل سؤال مكتوب جنبه رقم صفحته. الإجابة الصح و«ليه دي صح» و«أهم خيار غلط» بالمصري، وترجمة السؤال على زرار «ع».</p>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="bar">
+      <button class="iconbtn" id="btnBack" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">←</button>
+      <span class="meta" id="qMeta"></span>
+      <div class="spacer"></div>
+      <span class="timer hidden" id="timer">30:00</span>
+      <button class="iconbtn" id="btnAr" aria-pressed="false" title="Arabic translation">ع</button>
+    </div>
+    <div id="qHost"></div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card res">
+      <div class="lbl">Score</div>
+      <div class="big" id="scoreBig">0%</div>
+      <div id="scoreSub" class="meta" style="color:var(--muted);margin-top:6px"></div>
+      <p class="mot hidden" id="mockMot">كل غلطة هنا بتوفر عليك غلطة في الامتحان — راجعها وارجع تاني.<br><span style="color:var(--muted)">Every mistake here saves you one in the real exam.</span></p>
+      <div class="duacard" id="duaCard" dir="rtl"><div class="dua" id="duaText">اللهم إني أسألك فهم النبيين، وحفظ المرسلين والملائكة المقربين، اللهم اجعل هذه سنة عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير</div><div class="dua short hidden" id="shortDua"></div></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="btnAgain">Try again</button>
+        <button class="btn ghost" id="btnHome">Home</button>
+        <button class="btn ghost" id="btnSaveImg">Save as image</button>
+      </div>
+    </div>
+    <div id="retryCard" class="retrycard hidden" dir="rtl">
+      <b>الأسئلة اللي غلطت فيها</b>
+      <div class="meta" id="retrySub"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="btnRetry">حل الأسئلة اللي غلطت فيها</button></div>
+    </div>
+    <div id="ayahCard" class="ayahcard hidden" dir="rtl">
+      <div class="verse" id="ayahText"></div>
+      <div class="cite" id="ayahCite"></div>
+    </div>
+    <div class="list" id="wrongList"></div>
+  </section>
+
+  <footer style="margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center">
+    <b style="color:var(--ink);font-weight:700">Amour</b> &middot; English Grammar &middot; <span id="footCount">0</span> questions<br>
+    Grammar questions from Dr. Rehab's files, keys as printed in the files.
+  </footer>
+</div>
+<div class="modal hidden" id="resumeModal">
+  <div class="modalcard" dir="rtl">
+    <b>عندك تقدم محفوظ</b>
+    <div class="meta" id="resumeSub"></div>
+    <div class="row">
+      <button class="btn" id="btnResumeGo">كمّل من حيث وقفت</button>
+      <button class="btn ghost" id="btnResumeNew">ابدأ من جديد</button>
+      <button class="btn ghost" id="btnResumeBack">رجوع</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const TOC = [{"id":"g_future","no":"F","en":"Future forms","ar":"الأزمنة المستقبلية","page":"Future Forms","count":30},{"id":"g_reasons","no":"R","en":"Giving reasons","ar":"أدوات السبب","page":"Giving Reasons","count":20},{"id":"g_linking","no":"L","en":"Linking words","ar":"أدوات الربط","page":"Linking Words","count":55},{"id":"g_irregular","no":"I","en":"Irregular verbs","ar":"الأفعال الشاذة","page":"Irregular Verbs","count":45}];
+const DATA = {"lectures":[{"id":"g_future","no":"F","en":"Future forms","ar":"الأزمنة المستقبلية","page":"Future Forms","count":30},{"id":"g_reasons","no":"R","en":"Giving reasons","ar":"أدوات السبب","page":"Giving Reasons","count":20},{"id":"g_linking","no":"L","en":"Linking words","ar":"أدوات الربط","page":"Linking Words","count":55},{"id":"g_irregular","no":"I","en":"Irregular verbs","ar":"الأفعال الشاذة","page":"Irregular Verbs","count":45}],"items":[{"k":"mcq","id":"g_future001","lec":"g_future","q":"I think it _______ rain tomorrow.","ar":"أنا فاكر إنها هتشتّي بكرة.","opts":["is going to","will","am","am going to"],"ans":"B","why":"رأي وتوقع من غير دليل → will.","wrong":"«is going to» بتيجي مع توقع مبني على دليل شايفه، وهنا مفيش دليل.","pg":"Future Forms","srcno":1},{"k":"mcq","id":"g_future002","lec":"g_future","q":"Look at those dark clouds! It _______ rain.","ar":"بص على السحاب الغامق ده! هتشتّي.","opts":["will","is going to","is raining","rains"],"ans":"B","why":"توقع مبني على دليل حاضر → is going to.","wrong":"«will» مش بتستخدم مع دليل شايفه قصادك زي السحاب.","pg":"Future Forms","srcno":2},{"k":"mcq","id":"g_future003","lec":"g_future","q":"We _______ our grandparents next Friday. We have already arranged everything.","ar":"هنزور جدودنا الجمعة الجاية، إحنا رتبنا كل حاجة.","opts":["visit","will visit","are visiting","are going to visit"],"ans":"C","why":"ترتيب مؤكد متفق عليه → مضارع مستمر are visiting.","wrong":"«will visit» قرار مستقبلي مش ترتيب متفق عليه.","pg":"Future Forms","srcno":3},{"k":"mcq","id":"g_future004","lec":"g_future","q":"“The phone is ringing.” “I _______ answer it.”","ar":"التليفون بيرن. هرد.","opts":["am going to","am answering","will","answer"],"ans":"C","why":"قرار في لحظة الكلام → will.","wrong":"«am going to» بتحتاج نية قبل الكلام، وهنا القرار لحظي.","pg":"Future Forms","srcno":4},{"k":"mcq","id":"g_future005","lec":"g_future","q":"Sarah has bought a new laptop because she _______ start a computer course next month.","ar":"سارة اشترت لابتوب جديد لأنها هتبدأ كورس كمبيوتر الشهر الجاي.","opts":["will","is going to","is starting","starts"],"ans":"B","why":"نية متخذة قبل الكلام → is going to.","wrong":"«will» مش بتنقل النية المسبقة.","pg":"Future Forms","srcno":5},{"k":"mcq","id":"g_future006","lec":"g_future","q":"They _______ dinner with us at 8 p.m. tonight. The table is booked.","ar":"هما هيتعشوا معانا الساعة ٨ النهاردة، الترابيزة محجوزة.","opts":["will have","are having","are going to have","have"],"ans":"B","why":"ترتيب محجوز → مضارع مستمر are having.","wrong":"«are going to have» نية، لكن الحجز معناه ترتيب مؤكد.","pg":"Future Forms","srcno":6},{"k":"mcq","id":"g_future007","lec":"g_future","q":"“I’m thirsty.” “I _______ get you some water.”","ar":"أنا عطشان. هجيبلك مية.","opts":["am going to","am getting","will","get"],"ans":"C","why":"عرض مساعدة في لحظة → will.","wrong":"«am going to» مش بتستخدم في العروض اللحظية.","pg":"Future Forms","srcno":7},{"k":"mcq","id":"g_future008","lec":"g_future","q":"Look at that boy on the bicycle! He _______ fall.","ar":"بص على الواد على العجلة! هيقع.","opts":["will","is going to","is falling","falls"],"ans":"B","why":"توقع بدليل شايفه → is going to.","wrong":"«will» مش مع دليل حاضر زي ده.","pg":"Future Forms","srcno":8},{"k":"mcq","id":"g_future009","lec":"g_future","q":"My friends _______ to Cairo tomorrow morning. They have already bought their train tickets.","ar":"صحابي مسافرين القاهرة بكرة الصبح، هما اشتروا تذاكر القطر خلاص.","opts":["are traveling","will travel","are going to travel","travel"],"ans":"A","why":"ترتيب مؤكد (تذاكر) → مضارع مستمر are traveling.","wrong":"«are going to travel» نية، والتذاكر معناها ترتيب نهائي.","pg":"Future Forms","srcno":9},{"k":"mcq","id":"g_future010","lec":"g_future","q":"I promise I _______ tell anyone your secret.","ar":"أوعدك مش هقول لحد سرك.","opts":["am not going to","won’t","am not telling","don’t"],"ans":"B","why":"وعد → won't.","wrong":"«am not going to» نية مش وعد، والوعد هنا هو المقصود.","pg":"Future Forms","srcno":10},{"k":"mcq","id":"g_future011","lec":"g_future","q":"We have decided to save money. We _______ buy a new car next year.","ar":"قررنا نوفر فلوس، هنشتري عربية السنة الجاية.","opts":["will","are buying","are going to","buy"],"ans":"C","why":"نية متخذة قبل الكلام → are going to.","wrong":"«will» مش بتنقل قرار متخذ بالفعل.","pg":"Future Forms","srcno":11},{"k":"mcq","id":"g_future012","lec":"g_future","q":"“Can you help me with this box?” “Of course. I _______ help you.”","ar":"تقدر تساعدني في الكرتونة دي؟ أكيد، هساعدك.","opts":["am going to","am helping","will","help"],"ans":"C","why":"عرض مساعدة لحظي → will.","wrong":"«am going to» مش بتستخدم في العرض اللحظي.","pg":"Future Forms","srcno":12},{"k":"mcq","id":"g_future013","lec":"g_future","q":"She _______ the dentist at 10 a.m. on Monday. She has an appointment.","ar":"هي شايفة الدكتورة الساعة ١٠ الاثنين، عندها ميعاد.","opts":["will see","is seeing","is going to see","sees"],"ans":"B","why":"ميعاد محدد → مضارع مستمر is seeing.","wrong":"«will see» مش بتنقل ميعاد متحجز.","pg":"Future Forms","srcno":13},{"k":"mcq","id":"g_future014","lec":"g_future","q":"Be careful! You _______ break that glass.","ar":"خد بالك! هتكسر الكوباية دي.","opts":["will","are going to","are breaking","break"],"ans":"B","why":"توقع بدليل شايفه → are going to.","wrong":"«will» مش مع توقع بدليل حاضر.","pg":"Future Forms","srcno":14},{"k":"mcq","id":"g_future015","lec":"g_future","q":"I’m sure you _______ enjoy the movie.","ar":"أنا متأكد إنك هتستمتع بالفيلم.","opts":["are going to","are enjoying","will","enjoy"],"ans":"C","why":"توقع/رأي → will.","wrong":"«are going to» مش مع رأي مجرد زي I'm sure.","pg":"Future Forms","srcno":15},{"k":"mcq","id":"g_future016","lec":"g_future","q":"They _______ a party next Saturday. They have invited all their friends.","ar":"هما عاملين حفلة السبت الجاي، عزمزوا كل صحابهم.","opts":["are having","will have","have","are going to have"],"ans":"A","why":"ترتيب مؤكد (دعوات) → مضارع مستمر are having.","wrong":"«are going to have» نية، والدعوات معناها ترتيب.","pg":"Future Forms","srcno":16},{"k":"mcq","id":"g_future017","lec":"g_future","q":"Ahmed has studied hard. He _______ pass the exam.","ar":"أحمد ذاكر بجد، هينجح.","opts":["will","is going to","is passing","passes"],"ans":"B","why":"توقع مبني على دليل (المذاكرة) → is going to.","wrong":"«will» ممكنة في الكلام العادي، لكن الملف بيعتمد الدليل → going to.","pg":"Future Forms","srcno":17},{"k":"mcq","id":"g_future018","lec":"g_future","q":"“This bag is heavy.” “Don’t worry. I _______ carry it for you.”","ar":"الشنطة تقيلة. متقلقش، هشيلها عنك.","opts":["am going to","am carrying","will","carry"],"ans":"C","why":"عرض مساعدة لحظي → will.","wrong":"«am going to» مش في العروض اللحظية.","pg":"Future Forms","srcno":18},{"k":"mcq","id":"g_future019","lec":"g_future","q":"We _______ our English teacher tomorrow at 11 a.m. We arranged the meeting yesterday.","ar":"هنقابل مدرس الإنجليزي بكرة ١١، رتبنا الاجتماع امبارح.","opts":["are meeting","will meet","are going to meet","meet"],"ans":"A","why":"ترتيب متفق عليه → مضارع مستمر are meeting.","wrong":"«will meet» مش بتنقل اتفاق محدد.","pg":"Future Forms","srcno":19},{"k":"mcq","id":"g_future020","lec":"g_future","q":"Look! That glass is near the edge of the table. It _______ fall.","ar":"بص! الكوباية قريبة من طرف الترابيزة، هتقع.","opts":["will","is going to","is falling","falls"],"ans":"B","why":"توقع بدليل → is going to.","wrong":"«will» مش مع دليل شايفه.","pg":"Future Forms","srcno":20},{"k":"mcq","id":"g_future021","lec":"g_future","q":"I think people _______ use more electric cars in the future.","ar":"أنا فاكر إن الناس هتستخدم عربيات كهربا أكتر في المستقبل.","opts":["are using","are going to use","will use","use"],"ans":"C","why":"رأي عن المستقبل → will use.","wrong":"«are going to use» مش مع رأي مجرد.","pg":"Future Forms","srcno":21},{"k":"mcq","id":"g_future022","lec":"g_future","q":"My sister _______ married next June. The wedding date has been fixed.","ar":"أختي هتتجوز يونيو الجاي، التاريخ اتحدد.","opts":["will get","is getting","is going to get","gets"],"ans":"B","why":"ترتيب محدد بتاريخ → مضارع مستمر is getting.","wrong":"«is going to get» نية، لكن التاريخ الثابت ترتيب.","pg":"Future Forms","srcno":22},{"k":"mcq","id":"g_future023","lec":"g_future","q":"We have bought all the ingredients. We _______ make a cake this evening.","ar":"اشترينا كل المكونات، هنعمل تورتة النهاردة.","opts":["will","are making","are going to","make"],"ans":"C","why":"نية متخذة (المكونات اتجابت) → are going to.","wrong":"«will» مش بتنقل نية مسبقة.","pg":"Future Forms","srcno":23},{"k":"mcq","id":"g_future024","lec":"g_future","q":"“I forgot to send the email.” “I _______ send it for you.”","ar":"نسيت أبعت الإيميل. هبعتهولك أنا.","opts":["am going to","am sending","will","send"],"ans":"C","why":"قرار لحظي/عرض → will.","wrong":"«am going to» مش مع قرار لحظي.","pg":"Future Forms","srcno":24},{"k":"mcq","id":"g_future025","lec":"g_future","q":"They _______ to London on Friday. Their flight leaves at 6 p.m.","ar":"هما مسافرين لندن الجمعة، طيارتهم ٦ بالليل.","opts":["are flying","will fly","are going to fly","fly"],"ans":"A","why":"ترتيب مؤكد (تذكرة طيارة) → مضارع مستمر are flying.","wrong":"«are going to fly» نية، والطيارة المحجوزة ترتيب.","pg":"Future Forms","srcno":25},{"k":"mcq","id":"g_future026","lec":"g_future","q":"Watch out! The baby _______ touch the hot stove.","ar":"خد بالك! البيبي هيلمس البوتاجاز السخن.","opts":["will","is going to","is touching","touches"],"ans":"B","why":"توقع بدليل → is going to.","wrong":"«will» مش مع دليل حاضر.","pg":"Future Forms","srcno":26},{"k":"mcq","id":"g_future027","lec":"g_future","q":"I’m tired. I think I _______ go to bed early tonight.","ar":"أنا تعبان، فاكر أنام بدري النهاردة.","opts":["am going to","am going","will","go"],"ans":"C","why":"قرار/رأي في اللحظة → will.","wrong":"«am going to» مش مع قرار لحظي مبني على إحساس.","pg":"Future Forms","srcno":27},{"k":"mcq","id":"g_future028","lec":"g_future","q":"We _______ a new English course next Monday. We registered for it last week.","ar":"هنبدأ كورس إنجليزي جديد الاثنين الجاي، سجلنا الأسبوع اللي فات.","opts":["will start","are starting","are going to start","start"],"ans":"B","why":"ترتيب مؤكد (تسجيل) → مضارع مستمر are starting.","wrong":"«are going to start» نية، والتسجيل معناه ترتيب.","pg":"Future Forms","srcno":28},{"k":"mcq","id":"g_future029","lec":"g_future","q":"He has saved enough money, so he _______ buy a new phone.","ar":"وفّر فلوس كفاية، فهيشتري تليفون جديد.","opts":["is going to","will","is buying","buys"],"ans":"A","why":"توقع مبني على دليل (الفلوس) → is going to.","wrong":"«will» ممكنة، لكن الملف بيعتمد الدليل → going to.","pg":"Future Forms","srcno":29},{"k":"mcq","id":"g_future030","lec":"g_future","q":"“Would you like some coffee?” “Yes, please. I _______ have a cup.”","ar":"تحب قهوة؟ أيوه لو سمحت، هاخد كوباية.","opts":["am going to","am having","will","have"],"ans":"C","why":"قرار لحظي → will.","wrong":"«am going to» مش مع قرار في لحظة الكلام.","pg":"Future Forms","srcno":30},{"k":"mcq","id":"g_reasons001","lec":"g_reasons","q":"We stayed at home _______ it was raining heavily.","ar":"قعدنا في البيت لأن الدنيا كانت بتمطر بغزارة.","opts":["because of","because","owing to","due to"],"ans":"B","why":"بعدها جملة كاملة (فاعل + فعل) → because.","wrong":"«because of» بتيجي قبل اسم مش قبل جملة.","pg":"Giving Reasons","srcno":1},{"k":"mcq","id":"g_reasons002","lec":"g_reasons","q":"The match was cancelled _______ the heavy rain.","ar":"الماتش اتأجل بسبب المطر الغزير.","opts":["because","since","because of","for"],"ans":"C","why":"بعدها اسم/عبارة اسمية → because of.","wrong":"«because» بتحتاج جملة كاملة بعدها.","pg":"Giving Reasons","srcno":2},{"k":"mcq","id":"g_reasons003","lec":"g_reasons","q":"_______ the road was closed, we had to take another route.","ar":"بما إن الطريق كان مقفول، خدنا طريق تاني.","opts":["Due to","Owing to","Since","Because of"],"ans":"C","why":"Since + جملة، ومعناها السبب.","wrong":"«Due to / Owing to» بتيجي قبل اسم مش قبل جملة.","pg":"Giving Reasons","srcno":3},{"k":"mcq","id":"g_reasons004","lec":"g_reasons","q":"The flight was delayed _______ bad weather.","ar":"الرحلة اتأخرت بسبب الجو الوحش.","opts":["because","due to","since","for"],"ans":"B","why":"اسم بعد الفراغ → due to.","wrong":"«because» و«since» بتحتاج جملة كاملة.","pg":"Giving Reasons","srcno":4},{"k":"mcq","id":"g_reasons005","lec":"g_reasons","q":"The students were absent _______ they were ill.","ar":"الطلبة غابوا لأنهم كانوا مرضى.","opts":["because of","due to","owing to","because"],"ans":"D","why":"جملة كاملة → because.","wrong":"«because of» مش بتيجي قبل فاعل + فعل.","pg":"Giving Reasons","srcno":5},{"k":"mcq","id":"g_reasons006","lec":"g_reasons","q":"_______ the traffic jam, I arrived late for work.","ar":"بسبب زحمة المرور وصلت متأخر.","opts":["Because","Since","Owing to","For"],"ans":"C","why":"اسم بعد الفراغ → Owing to.","wrong":"«Because / Since» بتحتاج جملة كاملة.","pg":"Giving Reasons","srcno":6},{"k":"mcq","id":"g_reasons007","lec":"g_reasons","q":"The picnic was cancelled _______ the fact that the weather was terrible.","ar":"الرحلة اتلغت بسبب إن الجو كان وحش (due to the fact that).","opts":["because","because of","due to","since"],"ans":"C","why":"بعدها «the fact that» + جملة → due to.","wrong":"«because of» مش بتيجي قبل the fact that.","pg":"Giving Reasons","srcno":7},{"k":"mcq","id":"g_reasons008","lec":"g_reasons","q":"She couldn't attend the meeting _______ having a doctor's appointment.","ar":"ماقدرتش تحضر الاجتماع لأن عندها ميعاد دكتور.","opts":["because","because of","since","for"],"ans":"B","why":"بعد الفراغ gerund (having) → because of.","wrong":"«because» بتحتاج فاعل + فعل مش ing.","pg":"Giving Reasons","srcno":8},{"k":"mcq","id":"g_reasons009","lec":"g_reasons","q":"We decided to leave early _______ we wanted to avoid the traffic.","ar":"قررنا نمشي بدري لأننا عايزين نتجنب الزحمة.","opts":["because","because of","due to","owing to"],"ans":"A","why":"جملة كاملة → because.","wrong":"«because of» مش قبل جملة.","pg":"Giving Reasons","srcno":9},{"k":"mcq","id":"g_reasons010","lec":"g_reasons","q":"_______ his hard work, he achieved excellent results.","ar":"بسبب اجتهاده، حقق نتائج ممتازة.","opts":["Because","Since","Because of","For"],"ans":"C","why":"اسم بعد الفراغ → Because of.","wrong":"«Because / Since» بتحتاج جملة.","pg":"Giving Reasons","srcno":10},{"k":"mcq","id":"g_reasons011","lec":"g_reasons","q":"The school was closed _______ the extreme heat.","ar":"المدرسة اتقفلت بسبب الحرارة الشديدة.","opts":["because","since","due to","for"],"ans":"C","why":"اسم بعد الفراغ → due to.","wrong":"«because» بتحتاج جملة كاملة.","pg":"Giving Reasons","srcno":11},{"k":"mcq","id":"g_reasons012","lec":"g_reasons","q":"_______ she was feeling tired, she went to bed early.","ar":"بما إنها كانت تعبانة، نامت بدري.","opts":["Owing to","Because of","Since","Due to"],"ans":"C","why":"Since + جملة.","wrong":"«Because of / Due to» مش قبل جملة.","pg":"Giving Reasons","srcno":12},{"k":"mcq","id":"g_reasons013","lec":"g_reasons","q":"The event was postponed _______ a problem with the electricity supply.","ar":"الحدث اتأجل بسبب مشكلة في الكهربا.","opts":["because","owing to","since","for"],"ans":"B","why":"اسم بعد الفراغ → owing to.","wrong":"«because / since» بتحتاج جملة.","pg":"Giving Reasons","srcno":13},{"k":"mcq","id":"g_reasons014","lec":"g_reasons","q":"He couldn't finish the project on time _______ he had too much work.","ar":"ماقدرش يخلص المشروع في الوقت لأنه كان عنده شغل كتير.","opts":["because","because of","due to","owing to"],"ans":"A","why":"جملة كاملة → because.","wrong":"«because of / due to» مش قبل جملة.","pg":"Giving Reasons","srcno":14},{"k":"mcq","id":"g_reasons015","lec":"g_reasons","q":"The train was late _______ a technical problem.","ar":"القطر اتأخر بسبب مشكلة فنية.","opts":["because","since","owing to","for"],"ans":"C","why":"اسم بعد الفراغ → owing to.","wrong":"«because» بتحتاج جملة.","pg":"Giving Reasons","srcno":15},{"k":"mcq","id":"g_reasons016","lec":"g_reasons","q":"_______ the fact that she had prepared carefully, she felt nervous before the presentation.","ar":"رغم إنها حضّرت بCare، كانت متوترة قبل العرض.","opts":["Because","Due to","Due to the fact that","Because of"],"ans":"B","why":"الملف مختار Due to، وده بيحتاج اسم بعده؛ الكلمة اللي قبل جملة كاملة هي «Due to the fact that».","wrong":"«Due to the fact that» هي الصيغة الصحيحة قبل جملة كاملة (شوف ملاحظتي في التقرير).","pg":"Giving Reasons","srcno":16},{"k":"mcq","id":"g_reasons017","lec":"g_reasons","q":"We couldn't go swimming _______ the pool was closed.","ar":"ماقدرناش نعوم لأن البيسين كان مقفول.","opts":["because","because of","due to","owing to"],"ans":"A","why":"جملة كاملة → because.","wrong":"«because of / due to» مش قبل جملة.","pg":"Giving Reasons","srcno":17},{"k":"mcq","id":"g_reasons018","lec":"g_reasons","q":"_______ the poor road conditions, the journey took longer than expected.","ar":"بسبب حالة الطريق الوحشة، الرحلة خدت وقت أطول.","opts":["Since","For","Because","Due to"],"ans":"D","why":"اسم بعد الفراغ → Due to.","wrong":"«Since / For» بتحتاج جملة كاملة.","pg":"Giving Reasons","srcno":18},{"k":"mcq","id":"g_reasons019","lec":"g_reasons","q":"He was unable to attend the conference _______ being abroad.","ar":"ماقدرش يحضر المؤتمر لأنه كان بره البلد.","opts":["because","because of","since","for"],"ans":"B","why":"بعد الفراغ gerund (being) → because of.","wrong":"«because / since» بتحتاج فاعل + فعل.","pg":"Giving Reasons","srcno":19},{"k":"mcq","id":"g_reasons020","lec":"g_reasons","q":"She wore a coat, _______ it was very cold outside.","ar":"لبست بالطو لأن الجو كان بارد جدا.","opts":["because of","owing to","because","due to"],"ans":"C","why":"جملة كاملة → because.","wrong":"«because of / owing to» مش قبل جملة.","pg":"Giving Reasons","srcno":20},{"k":"mcq","id":"g_linking001","lec":"g_linking","q":"Which expression is used to introduce an example?","ar":"أنهي تعبير بنستخدمه عشان ندّي مثال؟","opts":["In conclusion","For example","However","Finally"],"ans":"B","why":"For example = مثلا، ودي وظيفتها بالظبط.","wrong":"«However» للتناقض، و«In conclusion» للتلخيص.","pg":"Linking Words","srcno":1},{"k":"mcq","id":"g_linking002","lec":"g_linking","q":"I enjoy outdoor activities, _____ hiking and cycling.","ar":"أنا بحب الأنشطة الخارجية زي المشي والدراجة.","opts":["although","whereas","such as","despite"],"ans":"C","why":"such as = زي/منها، وبتدي أمثلة على الأنشطة.","wrong":"«although» و«whereas» أدوات ربط للتناقض مش للأمثلة.","pg":"Linking Words","srcno":2},{"k":"mcq","id":"g_linking003","lec":"g_linking","q":"We visited several museums. We _____ took many photographs.","ar":"زرنا كذا متحف، وكمان خدنا صور كتير.","opts":["also","despite","although","whereas"],"ans":"A","why":"also بتيجي قبل الفعل الأساسي: We also took.","wrong":"«despite» و«although» للتناقض، مش للإضافة.","pg":"Linking Words","srcno":3},{"k":"mcq","id":"g_linking004","lec":"g_linking","q":"She is very intelligent. She is friendly, _____.","ar":"هي ذكية جدا، وكمان ودودة.","opts":["however","too","namely","firstly"],"ans":"B","why":"too في آخر الجملة = كمان.","wrong":"«namely» معناها بالتحديد (تعداد كامل) مش كمان.","pg":"Linking Words","srcno":4},{"k":"mcq","id":"g_linking005","lec":"g_linking","q":"Which expression is commonly used at the end of a sentence to mean “also”?","ar":"أنهي تعبير بيتحط آخر الجملة ومعناه also؟","opts":["Moreover","Firstly","Too","Namely"],"ans":"C","why":"too بتيجي في آخر الجملة، زي: She is friendly, too.","wrong":"«Moreover» بتيجي أول الجملة مش آخرها.","pg":"Linking Words","srcno":5},{"k":"mcq","id":"g_linking006","lec":"g_linking","q":"He is talented _____ hardworking.","ar":"هو موهوب وكمان مجتهد.","opts":["as well as","despite","although","unlike"],"ans":"A","why":"as well as = وكمان/بالإضافة إلى، وبتربط صفتين.","wrong":"«despite» و«although» للتناقض.","pg":"Linking Words","srcno":6},{"k":"mcq","id":"g_linking007","lec":"g_linking","q":"Which expression is used to add another idea in formal writing?","ar":"أنهي تعبير بيضيف فكرة تانية في الكتابة الرسمية؟","opts":["For instance","In addition","Although","In short"],"ans":"B","why":"In addition = بالإضافة لذلك، وهي الرسمية.","wrong":"«For instance» بتدي مثال، مش تضيف فكرة.","pg":"Linking Words","srcno":7},{"k":"mcq","id":"g_linking008","lec":"g_linking","q":"_____, we will discuss the advantages of online learning.","ar":"أولا، هنناقش مزايا التعليم الأونلاين.","opts":["Despite","However","Firstly","Unlike"],"ans":"C","why":"Firstly بتبدأ سلسلة النقاط.","wrong":"«However» للتناقض، ومكانهاش في أول سلسلة.","pg":"Linking Words","srcno":8},{"k":"mcq","id":"g_linking009","lec":"g_linking","q":"Which expression signals the final point in a series?","ar":"أنهي تعبير بيقول إن دي آخر نقطة في السلسلة؟","opts":["Finally","For example","Moreover","Whereas"],"ans":"A","why":"Finally = أخيرا.","wrong":"«Moreover» بتضيف نقطة، مش تختم.","pg":"Linking Words","srcno":9},{"k":"mcq","id":"g_linking010","lec":"g_linking","q":"Which expression introduces a summary?","ar":"أنهي تعبير بيبدأ تلخيص؟","opts":["Such as","In conclusion","In addition","Although"],"ans":"B","why":"In conclusion = في الختام.","wrong":"«Such as» بتدي أمثلة مش تلخيص.","pg":"Linking Words","srcno":10},{"k":"mcq","id":"g_linking011","lec":"g_linking","q":"I wanted to buy the dress, _____ it was too expensive.","ar":"كنت عايز أشتري الفستان، لكنه كان غالي أوي.","opts":["moreover","but","namely","such as"],"ans":"B","why":"but = لكن، وبتربط جملتين متضادتين.","wrong":"«moreover» بتضيف مش تتناقض.","pg":"Linking Words","srcno":11},{"k":"mcq","id":"g_linking012","lec":"g_linking","q":"_____ it was raining, the students went to school.","ar":"رغم إن الدنيا كانت بتمطر، الطلبة راحوا المدرسة.","opts":["Despite","Although","Unlike","Such as"],"ans":"B","why":"Although + جملة كاملة (فاعل + فعل).","wrong":"«Despite» بتيجي قبل اسم أو gerund مش قبل جملة.","pg":"Linking Words","srcno":12},{"k":"mcq","id":"g_linking013","lec":"g_linking","q":"We won the match _____ having fewer players.","ar":"كسبنا الماتش رغم إن عددنا أقل.","opts":["although","however","despite","whereas"],"ans":"C","why":"despite + gerund (having) = رغم.","wrong":"«although» بتحتاج فاعل + فعل بعدها.","pg":"Linking Words","srcno":13},{"k":"mcq","id":"g_linking014","lec":"g_linking","q":"My brother likes football, _____ I prefer tennis.","ar":"أخويا بيحب الكورة، بينما أنا بفضّل التنس.","opts":["while","despite","such as","in conclusion"],"ans":"A","why":"while = بينما، للتناقض بين جملتين.","wrong":"«such as» للأمثلة مش للتناقض.","pg":"Linking Words","srcno":14},{"k":"mcq","id":"g_linking015","lec":"g_linking","q":"Which word is used to contrast two people or things and is typically followed by a noun phrase?","ar":"أنهي كلمة بتقارن بين شخصين أو حاجتين وبييجي بعدها اسم؟","opts":["Moreover","Unlike","Finally","Namely"],"ans":"B","why":"Unlike + اسم/عبارة اسمية، زي Unlike my brother.","wrong":"«Moreover» بتضيف مش تقارن.","pg":"Linking Words","srcno":15},{"k":"mcq","id":"g_linking016","lec":"g_linking","q":"Which expression means “that is” or “in other words”?","ar":"أنهي تعبير معناه «يعني» أو «بعبارة تانية»؟","opts":["e.g.","i.e.","etc.","vs."],"ans":"B","why":"i.e. = that is / in other words (توضيح).","wrong":"«e.g.» بتدي أمثلة، مش توضيح.","pg":"Linking Words","srcno":36},{"k":"mcq","id":"g_linking017","lec":"g_linking","q":"Which abbreviation is used to introduce examples?","ar":"أنهي اختصار بنستخدمه عشان ندّي أمثلة؟","opts":["i.e.","e.g.","i.d.","e.a."],"ans":"B","why":"e.g. = for example.","wrong":"«i.e.» للتوضيح مش للأمثلة.","pg":"Linking Words","srcno":37},{"k":"mcq","id":"g_linking018","lec":"g_linking","q":"In formal writing, the abbreviations i.e. and e.g. are commonly placed:","ar":"في الكتابة الرسمية، i.e. و e.g. بيتحطوا فين عادة؟","opts":["Inside parentheses","Only at the end of a paragraph","In the title","In quotation marks in every case"],"ans":"A","why":"بين قوسين، زي (i.e. ...) و (e.g. ...).","wrong":"«Only at the end of a paragraph» مش صح.","pg":"Linking Words","srcno":38},{"k":"mcq","id":"g_linking019","lec":"g_linking","q":"Which sentence uses namely correctly?","ar":"أنهي جملة استخدمت namely صح؟","opts":["I enjoy sports, namely running, for example.","Three students, namely Ali, Mona, and Sara, won prizes.","I like fruits, namely such as apples.","Namely, I went to school yesterday."],"ans":"B","why":"namely بتيجي بعد اسم وتعدّد كل الأفراد المقصودين.","wrong":"«I enjoy sports, namely running, for example» خلطت namely مع for example.","pg":"Linking Words","srcno":39},{"k":"mcq","id":"g_linking020","lec":"g_linking","q":"Which expression introduces only some examples, rather than necessarily all the examples?","ar":"أنهي تعبير بيدي بعض الأمثلة مش كلها بالضرورة؟","opts":["Namely","In conclusion","Such as","The latter"],"ans":"C","why":"such as بتدي أمثلة مش حصر كامل.","wrong":"«Namely» بتعدّد الكل، مش بعض الأمثلة.","pg":"Linking Words","srcno":40},{"k":"mcq","id":"g_linking021","lec":"g_linking","q":"Choose the correct sentence.","ar":"اختار الجملة الصح (also).","opts":["She also is at the end of the sentence.","We visited the castle. We also explored the gardens.","We also, visited the gardens.","Also we the gardens visited."],"ans":"B","why":"also بتيجي قبل الفعل الأساسي جوه الجملة.","wrong":"«We also, visited» فيها فاصلة غلط.","pg":"Linking Words","srcno":41},{"k":"mcq","id":"g_linking022","lec":"g_linking","q":"Choose the correct sentence.","ar":"اختار الجملة الصح (as well).","opts":["He speaks French as well.","He as well speaks French at end.","As well he French speaks.","He speaks as well French."],"ans":"A","why":"as well بتيجي في آخر الجملة.","wrong":"«He speaks as well French» ترتيب غلط.","pg":"Linking Words","srcno":42},{"k":"mcq","id":"g_linking023","lec":"g_linking","q":"Which expression is normally followed by another word or phrase?","ar":"أنهي تعبير بييجي بعده كلمة أو عبارة تانية؟","opts":["Too","As well","As well as","In short"],"ans":"C","why":"as well as بتربط بين حاجتين: A as well as B.","wrong":"«Too» و«As well» بيقفلوا الجملة، مش بيربطوا.","pg":"Linking Words","srcno":43},{"k":"mcq","id":"g_linking024","lec":"g_linking","q":"The course develops reading skills. _____, it improves vocabulary.","ar":"الكورس بيطوّر مهارات القراية، وكمان بيحسّن المفردات.","opts":["Despite","Furthermore","Unlike","Although"],"ans":"B","why":"Furthermore = علاوة على ذلك، للإضافة الرسمية.","wrong":"«Despite» و«Although» للتناقض.","pg":"Linking Words","srcno":44},{"k":"mcq","id":"g_linking025","lec":"g_linking","q":"Which expression is generally more appropriate in informal conversation?","ar":"أنهي تعبير أنسب في الكلام غير الرسمي؟","opts":["Furthermore","Moreover","Plus","In conclusion"],"ans":"C","why":"Plus غير رسمية، زي: Plus, I like French.","wrong":"«Furthermore» و«Moreover» رسمية.","pg":"Linking Words","srcno":45},{"k":"mcq","id":"g_linking026","lec":"g_linking","q":"Which sequence correctly organizes a presentation?","ar":"أنهي ترتيب صح لتنظيم عرض؟","opts":["Finally, firstly, secondly","Firstly, secondly, finally","However, despite, namely","In conclusion, firstly, for example"],"ans":"B","why":"Firstly ثم secondly ثم finally.","wrong":"«Finally, firstly, secondly» ترتيب مقلوب.","pg":"Linking Words","srcno":46},{"k":"mcq","id":"g_linking027","lec":"g_linking","q":"A company has factories in Cairo and Alexandria. Cairo is more productive than Alexandria. Which sentence uses the former correctly?","ar":"شركة عندها مصانع في القاهرة والإسكندرية، والقاهرة أنتج. أنهي جملة استخدمت the former صح؟","opts":["The former is Alexandria.","The former is Cairo.","The latter is Cairo.","The former refers to both factories."],"ans":"B","why":"the former = الأول المذكور (القاهرة).","wrong":"«The latter» = الأخير المذكور (الإسكندرية).","pg":"Linking Words","srcno":47},{"k":"mcq","id":"g_linking028","lec":"g_linking","q":"A company has two offices: one in London and one in Paris. Which office does the latter refer to?","ar":"شركة عندها مكتبين لندن وباريس. the latter بيرجع لمين؟","opts":["London","Both offices","Paris","Neither office"],"ans":"C","why":"the latter = الأخير المذكور = باريس.","wrong":"«London» هو the former (الأول).","pg":"Linking Words","srcno":48},{"k":"mcq","id":"g_linking029","lec":"g_linking","q":"Which expression is more informal when summarizing information?","ar":"أنهي تعبير غير رسمي في التلخيص؟","opts":["In a nutshell","Furthermore","In addition","Namely"],"ans":"A","why":"In a nutshell = باختصار (غير رسمي).","wrong":"«Furthermore» رسمية.","pg":"Linking Words","srcno":49},{"k":"mcq","id":"g_linking030","lec":"g_linking","q":"Choose the sentence that correctly expresses contrast.","ar":"أنهي جملة بتنقل التناقض صح؟","opts":["Although he was tired, he continued working.","Although he was tired, but he continued working.","Despite he was tired, he continued working.","However he was tired, he continued working."],"ans":"A","why":"Although + جملة، ومفيش but بعدها.","wrong":"«Although he was tired, but...» فيها although و but مع بعض وده غلط.","pg":"Linking Words","srcno":50},{"k":"mcq","id":"g_linking031","lec":"g_linking","q":"Which expression is followed by a noun or a gerund?","ar":"أنهي تعبير بييجي بعده اسم أو gerund؟","opts":["Although","Even though","Despite","Whereas"],"ans":"C","why":"Despite + اسم/gerund.","wrong":"«Although» و«Even though» بتحتاج جملة كاملة.","pg":"Linking Words","srcno":51},{"k":"mcq","id":"g_linking032","lec":"g_linking","q":"Choose the correct sentence.","ar":"اختار الجملة الصح (despite).","opts":["Despite the rain, we went out.","Despite it was raining, we went out.","Despite we were tired, we continued.","Despite he arrived late, he attended."],"ans":"A","why":"Despite + اسم: Despite the rain.","wrong":"«Despite it was raining» غلط لأن بعدها جملة.","pg":"Linking Words","srcno":52},{"k":"mcq","id":"g_linking033","lec":"g_linking","q":"Which expression is followed by a subject and a verb?","ar":"أنهي تعبير بييجي بعده فاعل + فعل؟","opts":["In spite of","Despite","Although","Unlike"],"ans":"C","why":"Although + جملة كاملة.","wrong":"«In spite of» و«Despite» بياخدوا اسم.","pg":"Linking Words","srcno":53},{"k":"mcq","id":"g_linking034","lec":"g_linking","q":"Choose the correct sentence.","ar":"اختار الجملة الصح (in spite of).","opts":["In spite of he was ill, he attended class.","In spite of being ill, he attended class.","In spite he was ill, he attended class.","In spite of ill, he attended class."],"ans":"B","why":"In spite of + gerund: being ill.","wrong":"«In spite of ill» ناقصة، والصح being ill.","pg":"Linking Words","srcno":54},{"k":"mcq","id":"g_linking035","lec":"g_linking","q":"Which sentence correctly uses despite the fact that?","ar":"أنهي جملة استخدمت despite the fact that صح؟","opts":["Despite the fact that he was tired, he finished the task.","Despite the fact that his tiredness, he finished the task.","Despite the fact that being tired, he finished the task.","Despite the fact that tired, he finished the task."],"ans":"A","why":"despite the fact that + جملة كاملة.","wrong":"«despite the fact that his tiredness» ناقصة فعل.","pg":"Linking Words","srcno":55},{"k":"mcq","id":"g_linking036","lec":"g_linking","q":"Tom enjoys reading, _____ his sister prefers watching films.","ar":"توم بيحب القراية، بينما أخته بتفضّل الأفلام.","opts":["despite","whereas","such as","in conclusion"],"ans":"B","why":"whereas = بينما، للتناقض بين جملتين.","wrong":"«despite» بتيجي قبل اسم مش قبل جملة.","pg":"Linking Words","srcno":56},{"k":"mcq","id":"g_linking037","lec":"g_linking","q":"Which sentence correctly uses unlike?","ar":"أنهي جملة استخدمت unlike صح؟","opts":["Unlike my brother, I enjoy swimming.","Unlike I enjoy swimming, my brother does not.","Unlike my brother enjoys swimming, I do not.","Unlike of my brother, I enjoy swimming."],"ans":"A","why":"Unlike + اسم ثم جملة: Unlike my brother, I enjoy swimming.","wrong":"«Unlike I enjoy swimming, my brother does not» ترتيب مقلوب.","pg":"Linking Words","srcno":57},{"k":"mcq","id":"g_linking038","lec":"g_linking","q":"Which word is more formal than but in this example: “I studied hard. ____ I did not pass the exam.”","ar":"أنهي كلمة أكثر رسمية من but؟","opts":["Too","However","Such as","Namely"],"ans":"B","why":"However = لكن (رسمية)، وبتيجي أول الجملة بـ comma.","wrong":"«Too» معناها كمان مش لكن.","pg":"Linking Words","srcno":58},{"k":"mcq","id":"g_linking039","lec":"g_linking","q":"Which sentence correctly introduces a summary?","ar":"أنهي جملة بتقدّم تلخيص صح؟","opts":["In summary, the project improved students’ writing skills.","In summary the project, improved students’ writing skills.","In summary to improve, students’ writing skills.","In summary, although the project improved students’ writing skills."],"ans":"A","why":"In summary, + جملة كاملة.","wrong":"«In summary although...» بتربط تلخيص بتناقض وده غلط.","pg":"Linking Words","srcno":59},{"k":"mcq","id":"g_linking040","lec":"g_linking","q":"Which connector is most appropriate for adding a further point in formal academic writing?","ar":"أنهي رابط أنسب لإضافة نقطة في كتابة أكاديمية؟","opts":["Besides, at the end of every sentence","Moreover,","Unlike,","Despite,"],"ans":"B","why":"Moreover, = علاوة على ذلك (رسمية).","wrong":"«Besides, at the end of every sentence» مش قاعدة.","pg":"Linking Words","srcno":60},{"k":"mcq","id":"g_linking041","lec":"g_linking","q":"The university introduced new online courses. _____, it provided students with digital learning resources.","ar":"الجامعة عملت كورسات أونلاين جديدة، وكمان وفّرت للطلبة مصادر تعليم رقمي.","opts":["Nevertheless","In addition","Despite","Unlike"],"ans":"B","why":"In addition = بالإضافة لذلك (إضافة معلومة).","wrong":"«Nevertheless» للتناقض، مش للإضافة.","pg":"Linking Words","srcno":71},{"k":"mcq","id":"g_linking042","lec":"g_linking","q":"The experiment was successful. _____, the researchers identified some limitations.","ar":"التجربة نجحت، لكن الباحثين لاحظوا بعض القيود.","opts":["However","For instance","Namely","In addition"],"ans":"A","why":"However = لكن (تناقض).","wrong":"«For instance» بتدي مثال، مش تناقض.","pg":"Linking Words","srcno":72},{"k":"mcq","id":"g_linking043","lec":"g_linking","q":"Which sentence correctly uses i.e.?","ar":"أنهي جملة استخدمت i.e. صح؟","opts":["I enjoy outdoor activities (i.e. hiking and cycling, for example).","The meeting was postponed (i.e. it was moved to a later date).","I bought some fruit (i.e. apples and oranges, as examples).","She likes sports (i.e. tennis, football, and swimming)."],"ans":"B","why":"i.e. توضّح نفس المعنى: postponed (i.e. it was moved).","wrong":"«(i.e. hiking and cycling, for example)» خلطت i.e. مع مثال.","pg":"Linking Words","srcno":73},{"k":"mcq","id":"g_linking044","lec":"g_linking","q":"Which sentence correctly uses e.g.?","ar":"أنهي جملة استخدمت e.g. صح؟","opts":["The deadline was extended (e.g. it was moved to Friday).","We need to improve one skill (e.g. that is, reading comprehension).","Several activities develop speaking skills (e.g. role-playing and interviews).","The results were disappointing (e.g. in other words, they were poor)."],"ans":"C","why":"e.g. بتدي أمثلة على اللي قبلها.","wrong":"«(e.g. in other words, they were poor)» خلطت e.g. مع توضيح.","pg":"Linking Words","srcno":74},{"k":"mcq","id":"g_linking045","lec":"g_linking","q":"Which sentence best illustrates the difference between namely and such as?","ar":"أنهي جملة بتوضح الفرق بين namely و such as؟","opts":["Namely introduces all the items referred to, while such as introduces examples.","Namely and such as are always interchangeable.","Such as must introduce every item in a group.","Namely is used only to summarize paragraphs."],"ans":"A","why":"namely بتعدّد كل الأفراد، و such as بتدي أمثلة.","wrong":"«always interchangeable» غلط، الوظيفتين مختلفين.","pg":"Linking Words","srcno":75},{"k":"mcq","id":"g_linking046","lec":"g_linking","q":"The school offers three foreign languages, _____ French, German, and Spanish.","ar":"المدرسة بتقدم تلات لغات، بالتحديد الفرنساوي والألماني والإسباني.","opts":["such as","namely","although","whereas"],"ans":"B","why":"namely بتيجي قبل تعداد كامل.","wrong":"«such as» بتدي أمثلة مش حصر كامل.","pg":"Linking Words","srcno":76},{"k":"mcq","id":"g_linking047","lec":"g_linking","q":"Which sentence uses as well as correctly?","ar":"أنهي جملة استخدمت as well as صح؟","opts":["She is talented as well.","She is talented as well as hardworking.","As well she talented hardworking.","She as well as talented hardworking."],"ans":"B","why":"as well as بتربط صفتين: talented as well as hardworking.","wrong":"«She is talented as well» فيها as well بس، مش as well as.","pg":"Linking Words","srcno":77},{"k":"mcq","id":"g_linking048","lec":"g_linking","q":"Which sentence is most appropriate in formal academic writing?","ar":"أنهي جملة أنسب في الكتابة الأكاديمية الرسمية؟","opts":["The intervention improved motivation. Plus, students enjoyed it.","The intervention improved motivation. What’s more, students enjoyed it.","The intervention improved motivation. Furthermore, students demonstrated greater engagement.","The intervention improved motivation. And stuff like that."],"ans":"C","why":"Furthermore + جملة كاملة، رسمية.","wrong":"«Plus, students enjoyed it» غير رسمية.","pg":"Linking Words","srcno":78},{"k":"mcq","id":"g_linking049","lec":"g_linking","q":"A report discusses two teaching methods: the lecture method first and the discussion method second. The discussion method is more interactive. Which sentence is correct?","ar":"تقرير بيناقش طريقتين: المحاضرة أولا والمناقشة تانيا، والمناقشة أكثر تفاعل. أنهي جملة صح؟","opts":["The former is more interactive.","The latter is more interactive.","Both the former and the latter refer only to the lecture method.","The latter refers to the first method."],"ans":"B","why":"the latter = التاني المذكور (المناقشة).","wrong":"«The former is more interactive» بيرجع للمحاضرة.","pg":"Linking Words","srcno":79},{"k":"mcq","id":"g_linking050","lec":"g_linking","q":"Which sentence contains an error in the use of a contrasting linker?","ar":"أنهي جملة فيها غلطة في رابط التناقض؟","opts":["Although she was nervous, she gave a good presentation.","Despite feeling nervous, she gave a good presentation.","She was nervous. However, she gave a good presentation.","Despite she felt nervous, she gave a good presentation."],"ans":"D","why":"«Despite she felt nervous» غلط: Despite + اسم/gerund.","wrong":"«Despite feeling nervous» صح لأن بعدها gerund.","pg":"Linking Words","srcno":80},{"k":"mcq","id":"g_linking051","lec":"g_linking","q":"_____ the students had limited time, they completed the project successfully.","ar":"رغم إن الطلبة كان وقتهم محدود، خلصوا المشروع بنجاح.","opts":["Despite","Although","In spite of","Unlike"],"ans":"B","why":"Although + جملة كاملة.","wrong":"«Despite / In spite of» بتيجي قبل اسم.","pg":"Linking Words","srcno":81},{"k":"mcq","id":"g_linking052","lec":"g_linking","q":"_____ having limited resources, the research team completed the study.","ar":"رغم المصادر المحدودة، الفريق خلص البحث.","opts":["Although","Even though","Despite","Whereas"],"ans":"C","why":"Despite + اسم (having limited resources).","wrong":"«Although / Even though» بتحتاج فاعل + فعل.","pg":"Linking Words","srcno":82},{"k":"mcq","id":"g_linking053","lec":"g_linking","q":"The first group used traditional instruction, _____ the second group used project-based learning.","ar":"المجموعة الأولى استخدمت التعليم التقليدي، بينما التانية استخدمت التعلم بالمشروعات.","opts":["whereas","despite","in conclusion","for example"],"ans":"A","why":"whereas = بينما.","wrong":"«despite» للتناقض قبل اسم، مش بين جملتين.","pg":"Linking Words","srcno":83},{"k":"mcq","id":"g_linking054","lec":"g_linking","q":"Which sentence correctly uses while to contrast two ideas?","ar":"أنهي جملة استخدمت while صح للتناقض؟","opts":["While the first task was easy, the second was more challenging.","While the first task easy, the second was more challenging.","While the first task was easy, but the second was more challenging.","While of the first task was easy, the second was more challenging."],"ans":"A","why":"While + جملتين متضادتين من غير but.","wrong":"«While the first task was easy, but...» فيها while و but مع بعض.","pg":"Linking Words","srcno":84},{"k":"mcq","id":"g_linking055","lec":"g_linking","q":"Which expression best completes the conclusion of an academic paragraph? “The findings indicate that collaborative learning can improve student participation. _____, it may provide opportunities for peer support.”","ar":"النتائج بتقول إن التعلم التعاوني بيحسّن المشاركة، وكمان بيوفر فرص دعم بين الزملاء.","opts":["In conclusion","Unlike","Despite","For instance"],"ans":"A","why":"In addition = إضافة نقطة تانية.","wrong":"«In conclusion» تلخيص، والجملة بتضيف معلومة.","pg":"Linking Words","srcno":85},{"k":"mcq","id":"g_irregular001","lec":"g_irregular","q":"What is the past simple form of go?","ar":"إيه الماضي البسيط بتاع go؟","opts":["Goed","Gone","Went","Going"],"ans":"C","why":"go – went – gone، والصح went.","wrong":"«Gone» هي التالت (past participle) مش الماضي.","pg":"Irregular Verbs","srcno":16},{"k":"mcq","id":"g_irregular002","lec":"g_irregular","q":"What is the past participle of eat?","ar":"إيه التالت (past participle) بتاع eat؟","opts":["Ate","Eaten","Eating","Eated"],"ans":"B","why":"eat – ate – eaten، والصح eaten.","wrong":"«Ate» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":17},{"k":"mcq","id":"g_irregular003","lec":"g_irregular","q":"What is the past simple form of write?","ar":"إيه الماضي البسيط بتاع write؟","opts":["Wrote","Written","Writed","Writing"],"ans":"A","why":"write – wrote – written.","wrong":"«Written» هي التالت، مش الماضي.","pg":"Irregular Verbs","srcno":18},{"k":"mcq","id":"g_irregular004","lec":"g_irregular","q":"What is the past participle of see?","ar":"إيه التالت بتاع see؟","opts":["Saw","Seeing","Seen","Seed"],"ans":"C","why":"see – saw – seen.","wrong":"«Saw» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":19},{"k":"mcq","id":"g_irregular005","lec":"g_irregular","q":"What is the past simple form of drink?","ar":"إيه الماضي البسيط بتاع drink؟","opts":["Drunk","Drinked","Drank","Drunken"],"ans":"C","why":"drink – drank – drunk.","wrong":"«Drunk» هي التالت، مش الماضي.","pg":"Irregular Verbs","srcno":20},{"k":"mcq","id":"g_irregular006","lec":"g_irregular","q":"Which verb has three identical forms?","ar":"أنهي فعل أشكاله التلاتة زي بعض؟","opts":["Go","Cut","Write","Take"],"ans":"B","why":"cut – cut – cut، مفيش تغيير خالص.","wrong":"«Go» و«Write» و«Take» كلهم بيتغيروا.","pg":"Irregular Verbs","srcno":21},{"k":"mcq","id":"g_irregular007","lec":"g_irregular","q":"What is the past simple form of buy?","ar":"إيه الماضي البسيط بتاع buy؟","opts":["Buyed","Bought","Brought","Buying"],"ans":"B","why":"buy – bought – bought.","wrong":"«Brought» دي بتاعة bring، مش buy.","pg":"Irregular Verbs","srcno":22},{"k":"mcq","id":"g_irregular008","lec":"g_irregular","q":"What is the past participle of speak?","ar":"إيه التالت بتاع speak؟","opts":["Spoke","Speaking","Speak","Spoken"],"ans":"D","why":"speak – spoke – spoken.","wrong":"«Spoke» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":23},{"k":"mcq","id":"g_irregular009","lec":"g_irregular","q":"What is the past simple form of come?","ar":"إيه الماضي البسيط بتاع come؟","opts":["Came","Come","Comed","Coming"],"ans":"A","why":"come – came – come.","wrong":"«Come» هي التالت (نفس شكل المصدر)، مش الماضي.","pg":"Irregular Verbs","srcno":24},{"k":"mcq","id":"g_irregular010","lec":"g_irregular","q":"What is the past participle of break?","ar":"إيه التالت بتاع break؟","opts":["Broke","Breaking","Broken","Breaked"],"ans":"C","why":"break – broke – broken.","wrong":"«Broke» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":25},{"k":"mcq","id":"g_irregular011","lec":"g_irregular","q":"What is the past simple form of have?","ar":"إيه الماضي البسيط بتاع have؟","opts":["Haved","Had","Has","Having"],"ans":"B","why":"have – had – had.","wrong":"«Has» مضارع، مش ماضي.","pg":"Irregular Verbs","srcno":26},{"k":"mcq","id":"g_irregular012","lec":"g_irregular","q":"What is the past participle of do?","ar":"إيه التالت بتاع do؟","opts":["Did","Done","Does","Doing"],"ans":"B","why":"do – did – done.","wrong":"«Did» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":27},{"k":"mcq","id":"g_irregular013","lec":"g_irregular","q":"What is the past simple form of run?","ar":"إيه الماضي البسيط بتاع run؟","opts":["Run","Runned","Ran","Running"],"ans":"C","why":"run – ran – run.","wrong":"«Runned» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":28},{"k":"mcq","id":"g_irregular014","lec":"g_irregular","q":"Which verb has the forms keep – kept – kept?","ar":"أنهي فعل أشكاله keep – kept – kept؟","opts":["Keep","Sleep","Meet","Feel"],"ans":"A","why":"keep زي ما هي: keep – kept – kept.","wrong":"«Sleep» و«Meet» و«Feel» أشكالهم مختلفة.","pg":"Irregular Verbs","srcno":29},{"k":"mcq","id":"g_irregular015","lec":"g_irregular","q":"What is the past participle of give?","ar":"إيه التالت بتاع give؟","opts":["Gave","Given","Giving","Gived"],"ans":"B","why":"give – gave – given.","wrong":"«Gave» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":30},{"k":"mcq","id":"g_irregular016","lec":"g_irregular","q":"What is the past simple form of teach?","ar":"إيه الماضي البسيط بتاع teach؟","opts":["Teached","Taught","Teach","Teaching"],"ans":"B","why":"teach – taught – taught.","wrong":"«Teached» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":31},{"k":"mcq","id":"g_irregular017","lec":"g_irregular","q":"What is the past participle of swim?","ar":"إيه التالت بتاع swim؟","opts":["Swam","Swimmed","Swum","Swimming"],"ans":"C","why":"swim – swam – swum.","wrong":"«Swam» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":32},{"k":"mcq","id":"g_irregular018","lec":"g_irregular","q":"Which verb has the forms put – put – put?","ar":"أنهي فعل أشكاله put – put – put؟","opts":["Put","Pat","Pit","Pet"],"ans":"A","why":"put زي ما هي في التلاتة.","wrong":"«Pat» و«Pit» و«Pet» أفعال تانية خالص.","pg":"Irregular Verbs","srcno":33},{"k":"mcq","id":"g_irregular019","lec":"g_irregular","q":"What is the past simple form of fly?","ar":"إيه الماضي البسيط بتاع fly؟","opts":["Flown","Flew","Flyed","Flied"],"ans":"B","why":"fly – flew – flown.","wrong":"«Flown» هي التالت، مش الماضي.","pg":"Irregular Verbs","srcno":34},{"k":"mcq","id":"g_irregular020","lec":"g_irregular","q":"What is the past participle of be?","ar":"إيه التالت بتاع be؟","opts":["Was","Were","Been","Being"],"ans":"C","why":"be – was/were – been.","wrong":"«Was» و«Were» ماضي، والتالت هو been.","pg":"Irregular Verbs","srcno":35},{"k":"mcq","id":"g_irregular021","lec":"g_irregular","q":"Choose the correct sequence: break – _____ – _____.","ar":"كمّل: break – _____ – _____.","opts":["Breaked – breaked","Broke – broken","Broke – broke","Broken – broke"],"ans":"B","why":"break – broke – broken.","wrong":"«Breaked» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":61},{"k":"mcq","id":"g_irregular022","lec":"g_irregular","q":"Choose the correct sequence: drive – _____ – _____.","ar":"كمّل: drive – _____ – _____.","opts":["Drove – driven","Driven – drove","Drived – driven","Drove – drove"],"ans":"A","why":"drive – drove – driven.","wrong":"«Drived» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":62},{"k":"mcq","id":"g_irregular023","lec":"g_irregular","q":"What is the past participle of choose?","ar":"إيه التالت بتاع choose؟","opts":["Chose","Choosed","Chosen","Choosing"],"ans":"C","why":"choose – chose – chosen.","wrong":"«Chose» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":63},{"k":"mcq","id":"g_irregular024","lec":"g_irregular","q":"What is the past simple form of freeze?","ar":"إيه الماضي البسيط بتاع freeze؟","opts":["Frozen","Froze","Freezed","Freezing"],"ans":"B","why":"freeze – froze – frozen.","wrong":"«Frozen» هي التالت، مش الماضي.","pg":"Irregular Verbs","srcno":64},{"k":"mcq","id":"g_irregular025","lec":"g_irregular","q":"Which sequence is correct?","ar":"أنهي ترتيب صح لـ know؟","opts":["Know – known – knew","Know – knew – known","Know – knowed – known","Know – knew – knew"],"ans":"B","why":"know – knew – known.","wrong":"«Know – known – knew» ترتيب مقلوب.","pg":"Irregular Verbs","srcno":65},{"k":"mcq","id":"g_irregular026","lec":"g_irregular","q":"What is the past participle of throw?","ar":"إيه التالت بتاع throw؟","opts":["Threw","Throwed","Thrown","Throwing"],"ans":"C","why":"throw – threw – thrown.","wrong":"«Threw» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":66},{"k":"mcq","id":"g_irregular027","lec":"g_irregular","q":"Which verb follows the pattern sing – sang – sung?","ar":"أنهي فعل بيمشي على نمط sing – sang – sung؟","opts":["Begin – began – begun","Bring – brought – brought","Sleep – slept – slept","Sell – sold – sold"],"ans":"A","why":"begin – began – begun، نفس النمط (i – a – u).","wrong":"«Bring – brought – brought» نمط تاني خالص.","pg":"Irregular Verbs","srcno":67},{"k":"mcq","id":"g_irregular028","lec":"g_irregular","q":"What is the past simple form of catch?","ar":"إيه الماضي البسيط بتاع catch؟","opts":["Catched","Caught","Caughted","Catch"],"ans":"B","why":"catch – caught – caught.","wrong":"«Catched» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":68},{"k":"mcq","id":"g_irregular029","lec":"g_irregular","q":"What is the past participle of fall?","ar":"إيه التالت بتاع fall؟","opts":["Fell","Fallen","Falled","Falling"],"ans":"B","why":"fall – fell – fallen.","wrong":"«Fell» هي الماضي، مش التالت.","pg":"Irregular Verbs","srcno":69},{"k":"mcq","id":"g_irregular030","lec":"g_irregular","q":"Which group contains verbs with identical past simple and past participle forms?","ar":"أنهي مجموعة أفعالها الماضي والتالت زي بعض؟","opts":["Go, do, see","Write, take, break","Buy, teach, bring","Keep, feel, sell"],"ans":"D","why":"keep/feel/sell: kept–kept، felt–felt، sold–sold.","wrong":"«Go, do, see» التالت بتاعهم مختلف عن الماضي.","pg":"Irregular Verbs","srcno":70},{"k":"mcq","id":"g_irregular031","lec":"g_irregular","q":"The students have _____ their assignments.","ar":"الطلبة كتبوا واجباتهم.","opts":["wrote","written","writing","write"],"ans":"B","why":"بعد have بنستخدم التالت: have written.","wrong":"«wrote» ماضي، ومش بييجي بعد have.","pg":"Irregular Verbs","srcno":86},{"k":"mcq","id":"g_irregular032","lec":"g_irregular","q":"She _____ the answer correctly yesterday.","ar":"هي عرفت الإجابة صح امبارح.","opts":["known","knew","know","knows"],"ans":"B","why":"كلام عن امبارح → ماضي: knew.","wrong":"«known» تالت، ومش بيتحط في الماضي البسيط لوحده.","pg":"Irregular Verbs","srcno":87},{"k":"mcq","id":"g_irregular033","lec":"g_irregular","q":"The glass has _____ into several pieces.","ar":"الكوباية اتكسرت لكذا حتة.","opts":["broke","break","broken","breaking"],"ans":"C","why":"بعد has بنستخدم التالت: has broken.","wrong":"«broke» ماضي، والصح بعد has هو broken.","pg":"Irregular Verbs","srcno":88},{"k":"mcq","id":"g_irregular034","lec":"g_irregular","q":"They _____ to the museum last weekend.","ar":"هما راحوا المتحف الأسبوع اللي فات.","opts":["gone","go","went","going"],"ans":"C","why":"last weekend → ماضي بسيط: went.","wrong":"«gone» تالت، ومحتاج has قبله.","pg":"Irregular Verbs","srcno":89},{"k":"mcq","id":"g_irregular035","lec":"g_irregular","q":"He has _____ three books this month.","ar":"هو قرأ تلات كتب الشهر ده.","opts":["read","reading","reads","red"],"ans":"A","why":"read – read – read، فالتالت نفس الشكل: read.","wrong":"«red» غلط إملائيا، و«reading» مش تالت.","pg":"Irregular Verbs","srcno":90},{"k":"mcq","id":"g_irregular036","lec":"g_irregular","q":"The teacher _____ the students new vocabulary yesterday.","ar":"المدرس علّم الطلبة كلمات جديدة امبارح.","opts":["taught","teach","teaching","teached"],"ans":"A","why":"yesterday → ماضي: taught.","wrong":"«teached» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":91},{"k":"mcq","id":"g_irregular037","lec":"g_irregular","q":"I have never _____ such a beautiful place.","ar":"عمري ما شفت مكان جميل كده.","opts":["saw","see","seen","seeing"],"ans":"C","why":"بعد have never بنستخدم التالت: seen.","wrong":"«saw» ماضي، ومش بعد have.","pg":"Irregular Verbs","srcno":92},{"k":"mcq","id":"g_irregular038","lec":"g_irregular","q":"The athlete _____ in the competition last year.","ar":"اللاعب عِم في المسابقة السنة اللي فاتت.","opts":["swim","swam","swum","swimming"],"ans":"B","why":"last year → ماضي: swam.","wrong":"«swum» تالت، ومحتاج has قبله.","pg":"Irregular Verbs","srcno":93},{"k":"mcq","id":"g_irregular039","lec":"g_irregular","q":"The company has _____ a new policy.","ar":"الشركة عملت سياسة جديدة.","opts":["make","made","making","maked"],"ans":"B","why":"بعد has بنستخدم التالت: made.","wrong":"«maked» غلط، الفعل شاذ.","pg":"Irregular Verbs","srcno":94},{"k":"mcq","id":"g_irregular040","lec":"g_irregular","q":"The child _____ asleep during the film.","ar":"الطفل نام أثناء الفيلم.","opts":["fallen","fall","fell","falling"],"ans":"C","why":"ماضي بسيط: fell (fall – fell – fallen).","wrong":"«fallen» تالت، ومش لوحده في الماضي.","pg":"Irregular Verbs","srcno":95},{"k":"mcq","id":"g_irregular041","lec":"g_irregular","q":"Which sentence is grammatically correct?","ar":"أنهي جملة صحيحة نحويا؟","opts":["She has went home.","She has gone home.","She has go home.","She has going home."],"ans":"B","why":"has + التالت: has gone home.","wrong":"«She has went» فيها ماضي بعد has، وده غلط.","pg":"Irregular Verbs","srcno":96},{"k":"mcq","id":"g_irregular042","lec":"g_irregular","q":"Which sentence uses the past simple and past participle correctly?","ar":"أنهي جملة استخدمت الماضي والتالت صح؟","opts":["He has took the book and returned it yesterday.","He took the book and has returned it.","He has taken the book and returned it.","He has take the book and returned it."],"ans":"C","why":"has taken (تالت) + returned (ماضي).","wrong":"«He has took» فيها ماضي بعد has.","pg":"Irregular Verbs","srcno":97},{"k":"mcq","id":"g_irregular043","lec":"g_irregular","q":"Which set contains three different vowel sounds in the forms of each verb?","ar":"أنهي مجموعة فيها تلات أصوات متحركة مختلفة في أشكال كل فعل؟","opts":["Cut – cut – cut","Keep – kept – kept","Begin – began – begun","Buy – bought – bought"],"ans":"C","why":"begin – began – begun: i / æ / ʌ.","wrong":"«Cut – cut – cut» نفس الصوت في التلاتة.","pg":"Irregular Verbs","srcno":98},{"k":"mcq","id":"g_irregular044","lec":"g_irregular","q":"Which group follows the pattern present – past – past participle, with the past participle ending in -n or -en?","ar":"أنهي مجموعة التالت فيها بينتهي بـ n أو en؟","opts":["Bring – brought – brought","Sell – sold – sold","Speak – spoke – spoken","Feel – felt – felt"],"ans":"C","why":"speak – spoke – spoken، والتالت بـ -en.","wrong":"«Bring – brought – brought» التالت مش بـ -en.","pg":"Irregular Verbs","srcno":99},{"k":"mcq","id":"g_irregular045","lec":"g_irregular","q":"Which sentence contains an irregular verb used incorrectly?","ar":"أنهي جملة فيها فعل شاذ مستخدم غلط؟","opts":["They have written a detailed report.","She went to the library yesterday.","He has ate his lunch.","We bought new books last week."],"ans":"C","why":"«He has ate his lunch» غلط: الصح has eaten.","wrong":"«has written / went / bought» كلهم صح.","pg":"Irregular Verbs","srcno":100}]};
+
+let LEC = {}, BY = {};
+const CORE = l => l!=='final' && l!=='mock' && l!=='dr';
+function buildIndex(){ LEC = {}; BY = {}; DATA.lectures.forEach(l => LEC[l.id] = l); DATA.items.forEach(i => (BY[i.lec] = BY[i.lec] || []).push(i)); }
+const KINDNAME = {mcq:'Multiple choice', tf:'True / false', ord:'Ordering', mat:'Matching', essay:'Essay'};
+const LS = 'amour.eng3.gram.v1';
+const DATA_V = '20261219h';
+
+let S = {screen:'home', mode:null, lec:null, queue:[], idx:0, picks:{}, reveal:false, startedAt:0, endsAt:0, done:false};
+let settings = {theme:'light', sound:true};
+
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({S, settings, scores: scores()})); }catch(e){} savePos(); }
+function scores(){ try{ return JSON.parse(localStorage.getItem(LS+'.scores')||'{}'); }catch(e){ return {}; } }
+function setScore(k,v){ try{ const s=scores(); if(!s[k]||v>s[k]) { s[k]=v; localStorage.setItem(LS+'.scores', JSON.stringify(s)); } }catch(e){} }
+
+/* ---- best score and where he stopped, per lecture ---- */
+const LSB = LS + '.best', LSP = LS + '.pos';
+function bestAll(){ try{ return JSON.parse(localStorage.getItem(LSB)||'{}')||{}; }catch(e){ return {}; } }
+function bestOf(lec){ return bestAll()[lec]||0; }
+function setBest(lec,pct){ try{ const b=bestAll(); if(!b[lec]||pct>b[lec]){ b[lec]=pct; localStorage.setItem(LSB, JSON.stringify(b)); } }catch(e){} }
+function posAll(){ try{ return JSON.parse(localStorage.getItem(LSP)||'{}')||{}; }catch(e){ return {}; } }
+function posOf(lec){ return posAll()[lec]||null; }
+function setPos(o){ try{ const p=posAll(); p[o.lec]=o; localStorage.setItem(LSP, JSON.stringify(p)); }catch(e){} }
+function clearPos(lec){ try{ const p=posAll(); if(p[lec]){ delete p[lec]; localStorage.setItem(LSP, JSON.stringify(p)); } }catch(e){} }
+function savePos(){
+  if(!S || S.screen!=='quiz' || S.done || !S.lec || !S.queue || !S.queue.length) return;
+  if(S.mode==='review') return;
+  setPos({lec:S.lec, mode:S.mode, idx:S.idx, n:S.queue.length, queue:S.queue, picks:S.picks, perm:S.perm,
+          left:(S.mode==='exam'? Math.max(0, S.endsAt-Date.now()) : 0), ts:Date.now()});
+}
+
+/* ---- per-question wrong record, per lecture ---- */
+const AYAT = [{"t": "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", "c": "سورة طه · الآية ١١٤"}, {"t": "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾", "c": "سورة المجادلة · الآية ١١"}, {"t": "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", "c": "سورة الشرح · الآيتان ٥-٦"}, {"t": "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾", "c": "سورة الطلاق · الآيتان ٢-٣"}];
+const LSW = LS + '.wrong';
+function wrongAll(){ try{ return JSON.parse(localStorage.getItem(LSW)||'{}') || {}; }catch(e){ return {}; } }
+function markWrong(it, isWrong){
+  if(!it || it.k==='essay') return;
+  const w = wrongAll();
+  const set = w[it.lec] || (w[it.lec] = {});
+  if(isWrong) set[it.id] = 1; else delete set[it.id];
+  if(!Object.keys(set).length) delete w[it.lec];
+  try{ localStorage.setItem(LSW, JSON.stringify(w)); }catch(e){}
+}
+function isRight(it, p){
+  if(!it) return false;
+  if(it.k==='mcq'||it.k==='tf') return p===it.ans;
+  if(it.k==='ord') return Array.isArray(p) && p.length===it.steps.length && p.join(',')===it.ans.map(n=>n-1).join(',');
+  if(it.k==='mat') return !!p && Object.keys(p).length===it.colA.length && it.ans.every((a,i)=>p[i]===a);
+  return true;
+}
+function wrongIds(lec){
+  const w = wrongAll();
+  const keys = lec==='all' ? Object.keys(w).reduce((a,k)=>a.concat(Object.keys(w[k]||{})),[]) : Object.keys(w[lec]||{});
+  const set = new Set(keys);
+  return DATA.items.filter(i=>set.has(i.id) && i.k!=='essay' && (lec==='all'? CORE(i.lec) : i.lec===lec)).map(i=>i.id);
+}
+function wrongCount(lec){ return wrongIds(lec).length; }
+function origNo(it){ return (BY[it.lec]||[]).findIndex(x=>x.id===it.id)+1; }
+function load(){ try{ const raw=JSON.parse(localStorage.getItem(LS)||'null'); if(!raw) return; if(raw.settings){ settings=Object.assign(settings,raw.settings); } if(raw.S && !raw.S.done && raw.S.screen==='quiz' && raw.S.queue.length){ window.__saved = raw.S; } }catch(e){} }
+
+function el(id){ return document.getElementById(id); }
+function show(name){ S.screen=name; ['home','quiz','result'].forEach(n=>el('screen-'+n).classList.toggle('hidden', n!==name)); window.scrollTo(0,0); }
+function toast(msg){ const t=el('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+function beep(ok){
+  if(!settings.sound) return;
+  try{
+    const ctx = beep.ctx || (beep.ctx = new (window.AudioContext||window.webkitAudioContext)());
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type='sine'; o.frequency.value = ok?660:220; g.gain.value=.06;
+    o.start(); o.stop(ctx.currentTime + (ok?.12:.2));
+  }catch(e){}
+}
+
+function pageLabel(p){
+  const t = String(p).trim();
+  if(t.startsWith('قبل صفحة')) return 'before p. ' + t.replace('قبل صفحة','').trim();
+  return /[-,]/.test(t) ? 'pp. ' + t : 'p. ' + t;
+}
+
+function renderHome(){
+  const list = el('lecList'); list.innerHTML='';
+  TOC.forEach(t=>{
+    if(t.final||t.mock) return;
+    const l = LEC[t.id];
+    const wrap=document.createElement('div'); wrap.className='lecwrap';
+    const b=document.createElement('button'); b.className='lec'; b.dataset.lec=t.id;
+    if(!l || !l.count){
+      b.classList.add('locked');
+      b.innerHTML = `<span class="no">${t.no}</span><span class="t"><b>${t.en}</b><small dir="rtl">${t.ar}</small></span>`+
+        `<span class="pg">${pageLabel(t.page)}</span><span class="c" dir="rtl" style="color:var(--warn)">قريبًا</span>`;
+      b.disabled=true;
+      wrap.appendChild(b); list.appendChild(wrap); return;
+    }
+    if(t.id==='dr'){
+      const dbp = bestOf(t.id);
+      b.classList.add('drbank');
+      b.innerHTML = `<span class="no">D</span><span class="t"><b>${t.en}</b><small dir="rtl">${t.ar}</small></span>`+
+        `<span class="pg" dir="rtl">بنك الدكتوره</span>`+
+        (dbp?`<span class="best" dir="rtl">أفضل ${dbp}%</span>`:'')+`<span class="c">${l.count}</span>`;
+      b.onclick = ()=> openLecture(activeMode, t.id);
+      wrap.appendChild(b);
+      const dwc = wrongCount(t.id);
+      if(dwc){
+        const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry=t.id;
+        rb.title='حل الأسئلة اللي غلطت فيها في بنك الدكتوره';
+        rb.innerHTML = `<span class="n">${dwc}</span><span dir="rtl">غلط</span>`;
+        rb.onclick = ()=>{ start('retry', t.id); };
+        wrap.appendChild(rb);
+      }
+      list.appendChild(wrap); return;
+    }
+    const bp = bestOf(t.id);
+    b.innerHTML = `<span class="no">${t.no}</span><span class="t"><b>${t.en}</b><small dir="rtl">${t.ar}</small></span>`+
+      (t.page?`<span class="pg">${pageLabel(t.page)}</span>`:'')+
+      (bp?`<span class="best" dir="rtl">أفضل ${bp}%</span>`:'')+`<span class="c">${l.count}</span>`;
+    b.onclick = ()=> openLecture(activeMode, t.id);
+    wrap.appendChild(b);
+    const wc = wrongCount(t.id);
+    if(wc){
+      const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry=t.id;
+      rb.title='حل الأسئلة اللي غلطت فيها في المحاضرة دي';
+      rb.innerHTML = `<span class="n">${wc}</span><span dir="rtl">غلط</span>`;
+      rb.onclick = ()=>{ start('retry', t.id); };
+      wrap.appendChild(rb);
+    }
+    list.appendChild(wrap);
+  });
+  const all=document.createElement('button'); all.className='lec'; all.dataset.lec='all';
+  const bpa = bestOf('all');
+  all.innerHTML = `<span class="no">Σ</span><span class="t"><b>All lectures</b><small>every theory lecture that is ready, in book order</small></span>`+
+    (bpa?`<span class="best" dir="rtl">أفضل ${bpa}%</span>`:'')+`<span class="c">${DATA.items.filter(i=>CORE(i.lec)).length}</span>`;
+  all.onclick = ()=> openLecture(activeMode, 'all');
+  list.appendChild(all);
+  const finToc = TOC.find(t=>t.final);
+  const fin = finToc && LEC['final'];
+  if(finToc && fin && fin.count){
+    const fw=document.createElement('div'); fw.className='lecwrap';
+    const fb=document.createElement('button'); fb.className='lec final'; fb.dataset.lec='final';
+    const fbp = bestOf('final');
+    fb.innerHTML = `<span class="no">★</span><span class="t"><b>${finToc.en}</b><small dir="rtl">${finToc.ar}</small></span>`+
+      `<span class="pg">${pageLabel(finToc.page)}</span>`+
+      (fbp?`<span class="best" dir="rtl">أفضل ${fbp}%</span>`:'')+`<span class="c">${fin.count}</span>`;
+    fb.onclick = ()=> openLecture(activeMode, 'final');
+    fw.appendChild(fb);
+    const fwc = wrongCount('final');
+    if(fwc){
+      const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry='final';
+      rb.title='حل الأسئلة اللي غلطت فيها في الفاينال';
+      rb.innerHTML = `<span class="n">${fwc}</span><span dir="rtl">غلط</span>`;
+      rb.onclick = ()=>{ start('retry', 'final'); };
+      fw.appendChild(rb);
+    }
+    list.appendChild(fw);
+  }
+  const mkToc = TOC.find(t=>t.mock);
+  const mk = mkToc && LEC['mock'];
+  if(mkToc && mk && mk.count){
+    const mw=document.createElement('div'); mw.className='lecwrap';
+    const mb=document.createElement('button'); mb.className='lec mock'; mb.dataset.lec='mock';
+    const mbp = bestOf('mock');
+    mb.innerHTML = `<span class="no">M</span><span class="t"><b>${mkToc.en}</b><small dir="rtl">${mkToc.ar}</small></span>`+
+      `<span class="pg">42 + 4 · 18 marks</span>`+
+      (mbp?`<span class="best" dir="rtl">أفضل ${mbp}%</span>`:'')+`<span class="c">${mk.count}</span>`;
+    mb.onclick = ()=> openLecture(activeMode, 'mock');
+    mw.appendChild(mb);
+    const mwc = wrongCount('mock');
+    if(mwc){
+      const rb=document.createElement('button'); rb.className='lecRetry'; rb.dataset.retry='mock';
+      rb.title='حل الأسئلة اللي غلطت فيها في الامتحان التجريبي';
+      rb.innerHTML = `<span class="n">${mwc}</span><span dir="rtl">غلط</span>`;
+      rb.onclick = ()=>{ start('retry', 'mock'); };
+      mw.appendChild(rb);
+    }
+    list.appendChild(mw);
+  }
+  const fc=el('footCount'); if(fc) fc.textContent=DATA.items.filter(i=>CORE(i.lec)).length;
+}
+let activeMode='study';
+document.querySelectorAll('.mode').forEach(b=>{
+  b.onclick = ()=>{ activeMode=b.dataset.mode; document.querySelectorAll('.mode').forEach(x=>x.style.borderColor=''); b.style.borderColor='var(--brand)'; if(activeMode==='review'){ start('review','all'); } else { toast('Now pick a lecture'); } };
+});
+
+function queueFor(mode, lec){
+  let items = lec==='all' ? DATA.items.filter(i=>CORE(i.lec)) : (BY[lec]||[]).slice();
+  if(mode==='review') items = DATA.items.filter(i=>i.flag||i.gap);
+  if(mode==='retry'){ const ids=wrongIds(lec); items = ids.map(id=>DATA.items.find(i=>i.id===id)).filter(Boolean); }
+  if(mode==='ordering') items = items.filter(i=>i.k==='ord');
+  if(mode!=='exam' && mode!=='review' && lec!=='mock') items = items.filter(i=>i.k!=='essay' || mode==='reveal');
+  return items;
+}
+
+function start(mode, lec){
+  const q = queueFor(mode, lec);
+  if(!q.length){ toast(mode==='retry' ? 'مفيش أسئلة غلطت فيها هنا — كل حاجة صح' : 'Nothing in this lecture for that mode'); return; }
+  const mins = (lec==='final'||lec==='mock') ? 120 : (S.examMinutes||30);
+  S = {screen:'quiz', mode, lec, queue:q.map(i=>i.id), idx:0, picks:{}, perm:{}, reveal:(mode==='reveal'), startedAt:Date.now(), endsAt:(mode==='exam'? Date.now()+ mins*60000 : 0), done:false, mins};
+  show('quiz');
+  el('timer').classList.toggle('hidden', mode!=='exam');
+  el('btnAr').setAttribute('aria-pressed','false');
+  renderQ();
+  if(mode==='exam') startTimer();
+  save();
+}
+
+function openLecture(mode, lec){
+  const p = posOf(lec);
+  if(p && p.queue && p.queue.length && p.idx < p.queue.length){ showResumePrompt(mode, p); return; }
+  start(mode, lec);
+}
+let pendResume = null;
+function showResumePrompt(mode, p){
+  pendResume = {mode, p};
+  const name = (LEC[p.lec] && LEC[p.lec].ar) || 'كل المحاضرات';
+  el('resumeSub').textContent = name + ' · وقفت عند سؤال ' + (p.idx+1) + ' من ' + p.n + ' · ' + p.mode;
+  el('resumeModal').classList.remove('hidden');
+}
+function resumeRound(p){
+  if(!p || !p.queue || !p.queue.length) return;
+  const idx = Math.min(Math.max(0, p.idx), p.queue.length-1);
+  S = {screen:'quiz', mode:p.mode, lec:p.lec, queue:p.queue.slice(), idx, picks:Object.assign({}, p.picks||{}),
+      perm:Object.assign({}, p.perm||{}), reveal:(p.mode==='reveal'), startedAt:Date.now(),
+      endsAt:(p.mode==='exam'? Date.now()+(p.left||0) : 0), done:false};
+  show('quiz');
+  el('timer').classList.toggle('hidden', p.mode!=='exam');
+  el('btnAr').setAttribute('aria-pressed','false');
+  renderQ();
+  if(p.mode==='exam') startTimer();
+  save();
+}
+
+let timerH=null;
+function startTimer(){
+  clearInterval(timerH);
+  const tick=()=>{
+    const left = Math.max(0, S.endsAt - Date.now());
+    const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+    const t = el('timer');
+    t.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    t.dataset.low = left < 60000 ? '1':'0';
+    if(left<=0){ clearInterval(timerH); finish(); }
+  };
+  tick(); timerH = setInterval(tick, 500);
+}
+
+function cur(){ return DATA.items.find(i=>i.id===S.queue[S.idx]); }
+
+function renderQ(){
+  const it = cur(); if(!it){ finish(); return; }
+  const host = el('qHost'); host.innerHTML='';
+  const lec = LEC[it.lec];
+  el('qMeta').innerHTML = (S.mode==='retry'? '<span dir="rtl">إعادة</span> · ' : '') + `<span dir="ltr">${S.idx+1} / ${S.queue.length}</span> · ${lec.en}`;
+
+  const head = document.createElement('div'); head.className='qhead';
+  const shownNo = S.mode==='retry' ? origNo(it) : S.idx+1;
+  head.innerHTML = `<span class="n">${shownNo}</span><span class="chip">${KINDNAME[it.k]}</span>`+
+    (S.mode==='retry'?`<span class="chip" dir="rtl" style="color:var(--warn)">إعادة الغلط</span>`:'')+
+    ((it.pg && (S.picks[it.id]||it.k==='essay'))?`<span class="chip">${it.pg}</span>`:(lec.page?`<span class="chip">${lec.page}</span>`:''))+
+    (it.flag?`<span class="flag" dir="rtl">راجعها</span>`:'')+
+    (it.gap?`<span class="flag" dir="rtl">ناقص في الورق</span>`:'');
+  const card = document.createElement('div'); card.className='card';
+  card.appendChild(head);
+
+  const q = document.createElement('p'); q.className='qtext'; q.textContent=it.q; card.appendChild(q);
+  if(it.gap){ const g=document.createElement('p'); g.className='arline'; g.dir='ltr'; g.style.textAlign='left'; g.textContent='Note: '+it.gap; card.appendChild(g); } if(it.srcnote){ const n=document.createElement('p'); n.className='arline'; n.dir='ltr'; n.style.textAlign='left'; n.textContent='Note: '+it.srcnote; card.appendChild(n); }
+  const ar = document.createElement('p'); ar.className='arline'; ar.dir='rtl'; ar.textContent=it.ar||'—'; ar.classList.toggle('hidden', el('btnAr').getAttribute('aria-pressed')!=='true'); card.appendChild(ar);
+
+  if(it.k==='mcq') renderMcq(card, it);
+  else if(it.k==='tf') renderTf(card, it);
+  else if(it.k==='ord') renderOrd(card, it);
+  else if(it.k==='mat') renderMat(card, it);
+  else renderEssay(card, it);
+
+  host.appendChild(card);
+  const row=document.createElement('div'); row.className='row';
+  if(S.idx>0){
+    const prev=document.createElement('button'); prev.className='btn ghost'; prev.id='btnPrev';
+    prev.setAttribute('aria-label','السؤال السابق'); prev.innerHTML='<span dir="rtl">السابق</span>';
+    prev.onclick=()=>{ S.idx--; renderQ(); save(); };
+    row.appendChild(prev);
+  }
+  const next=document.createElement('button'); next.className='btn'; next.id='btnNext'; next.textContent = S.idx+1<S.queue.length?'Next':'Finish';
+  next.onclick=()=>{ if(S.idx+1<S.queue.length){ S.idx++; renderQ(); save(); } else finish(); };
+  row.appendChild(next);
+  host.appendChild(row);
+  next.focus({preventScroll:true});
+}
+
+function beatsHtml(it, ansHtml, wrongText){
+  let h = '<div class="beats">';
+  h += `<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox">${ansHtml}</span></div>`;
+  if(it.why) h += `<div class="beat"><b>ليه دي صح:</b> ${esc(it.why)}</div>`;
+  const wt = (wrongText===undefined ? it.wrong : wrongText);
+  if(wt) h += `<div class="beat w"><b>أهم خيار غلط:</b> ${esc(fmtWrong(wt))}</div>`;
+  h += '</div>';
+  return h;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function live(){ return S.reveal || S.mode!=='exam'; }
+
+/* ---- option order: shuffled on screen, stable for the whole round ---- */
+function shuffleIdx(n){
+  const a=[]; for(let i=0;i<n;i++) a.push(i);
+  for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function orderFor(it){
+  if(!it || !it.opts || !it.opts.length) return [];
+  if(!S.perm) S.perm={};
+  const n=it.opts.length;
+  let o=S.perm[it.id];
+  if(!Array.isArray(o) || o.length!==n){ o=shuffleIdx(n); S.perm[it.id]=o; }
+  return o;
+}
+function dispLetter(it, orig){
+  const d=orderFor(it).indexOf('ABCD'.indexOf(orig));
+  return d<0 ? orig : 'ABCD'[d];
+}
+function dispWrong(it){
+  const w=it.wrong; if(!w) return w;
+  const m=/^([A-D])(\s*«)/.exec(w);
+  return m ? dispLetter(it, m[1])+w.slice(1) : w;
+}
+
+function renderMcq(card, it){
+  const picked = S.picks[it.id];
+  const answered = live() && (picked!==undefined || S.reveal);
+  orderFor(it).forEach((oi, d)=>{
+    const L='ABCD'[d];   /* letter on screen */
+    const O='ABCD'[oi];  /* letter in the bank: what his pick is stored as */
+    const b=document.createElement('button'); b.className='opt'; b.dataset.letter=L; b.dataset.orig=O;
+    b.innerHTML=`<span class="l">${L}</span><span>${esc(it.opts[oi])}</span>`;
+    if(answered){ if(O===it.ans) b.dataset.state='ok'; else if(O===picked) b.dataset.state='bad'; b.disabled=true; }
+    else if(picked!==undefined){ if(O===picked) b.dataset.state='pick'; b.disabled=true; }
+    else b.onclick=()=>{ S.picks[it.id]=O; const okq=(O===it.ans); beep(live() && okq); markWrong(it, !okq); renderQ(); save(); };
+    card.appendChild(b);
+  });
+  if(answered){
+    const w=document.createElement('div'); w.innerHTML=beatsHtml(it, dispLetter(it, it.ans), dispWrong(it)); card.appendChild(w);
+  }
+}
+
+function renderTf(card, it){
+  const picked=S.picks[it.id]; const answered = live() && (picked!==undefined || S.reveal);
+  ['T','F'].forEach(v=>{
+    const b=document.createElement('button'); b.className='opt'; b.dataset.letter=v; b.dataset.orig=v;
+    b.innerHTML=`<span class="l">${v==='T'?'✔':'✘'}</span><span>${v==='T'?'True':'False'}</span>`;
+    if(answered){ if(v===it.ans) b.dataset.state='ok'; else if(v===picked) b.dataset.state='bad'; b.disabled=true; }
+    else if(picked!==undefined){ if(v===picked) b.dataset.state='pick'; b.disabled=true; }
+    else b.onclick=()=>{ S.picks[it.id]=v; const okq=(v===it.ans); beep(live() && okq); markWrong(it, !okq); renderQ(); save(); };
+    card.appendChild(b);
+  });
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans==='T'?'صح':'غلط'); card.appendChild(w); }
+}
+
+function renderOrd(card, it){
+  const key = it.id; const picks = S.picks[key] = S.picks[key] || [];
+  const answered = live() && (picks.length===it.steps.length || S.reveal);
+  const wanted = it.ans.map(n=>n-1);
+  const ul=document.createElement('ul'); ul.className='steps';
+  it.steps.forEach((s,i)=>{
+    const li=document.createElement('li'); li.dataset.idx=i;
+    const pos = picks.indexOf(i);
+    li.innerHTML = `<span class="pos">${pos>=0?pos+1:'·'}</span><span>${esc(s)}</span>`;
+    if(answered){
+      const correctPos = wanted.indexOf(i);
+      li.dataset.state = (correctPos===pos)?'ok':'bad';
+    } else if(pos>=0) li.dataset.pick='1';
+    li.onclick=()=>{ if(answered) return; const at=picks.indexOf(i); if(at>=0) picks.splice(at,1); else picks.push(i); if(picks.length===it.steps.length) markWrong(it, !isRight(it, picks)); beep(true); renderQ(); save(); };
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans.join(' ← ')); card.appendChild(w); }
+}
+
+function renderMat(card, it){
+  const key=it.id; const picks = S.picks[key] = S.picks[key] || {};
+  const answered = live() && (Object.keys(picks).length===it.colA.length || S.reveal);
+  const t=document.createElement('table'); t.className='match';
+  t.innerHTML='<thead><tr><th>Column A</th><th>Match</th></tr></thead>';
+  const tb=document.createElement('tbody');
+  it.colA.forEach((a,i)=>{
+    const tr=document.createElement('tr');
+    const td1=document.createElement('td'); td1.textContent=`${i+1}. ${a}`;
+    const td2=document.createElement('td');
+    if(answered){
+      const correct=it.ans[i];
+      const pickedL=picks[i];
+      td2.innerHTML = `<b style="color:var(--ok)">${correct}</b> ${esc(it.colB[correct.charCodeAt(0)-65])}` + (pickedL && pickedL!==correct ? ` <span style="color:var(--bad)">(you: ${pickedL})</span>`:'');
+    } else {
+      const sel=document.createElement('select'); sel.dataset.row=i;
+      sel.innerHTML='<option value="">—</option>'+it.colB.map((o,j)=>`<option value="${'ABCDEFGH'[j]}">${'ABCDEFGH'[j]} · ${esc(o)}</option>`).join('');
+      sel.value = picks[i]||'';
+      sel.onchange=()=>{ picks[i]=sel.value; if(Object.keys(picks).length===it.colA.length) markWrong(it, !isRight(it, picks)); beep(true); renderQ(); save(); };
+      td2.appendChild(sel);
+    }
+    tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+  });
+  t.appendChild(tb); card.appendChild(t);
+  if(answered){ const w=document.createElement('div'); w.innerHTML=beatsHtml(it, it.ans.join(' · ')); card.appendChild(w); }
+}
+
+function renderEssay(card, it){
+  const open = live() && (S.picks[it.id]==='open' || S.reveal);
+  const box=document.createElement('div');
+  if(open){
+    if(it.points && it.points.length){
+      const head=document.createElement('div'); head.className='essay-en'; head.innerHTML='<b>Model answer</b>';
+      box.appendChild(head);
+      const ol=document.createElement('ol'); ol.className='pts';
+      it.points.forEach(p=>{ const li=document.createElement('li');
+        li.innerHTML=`<span class="pt">${esc(p[0])}</span><span class="pta" dir="rtl">${esc(p[1])}</span>`;
+        ol.appendChild(li); });
+      box.appendChild(ol);
+      if(it.trick){ const t=document.createElement('div'); t.className='trick'; t.innerHTML=`<b>حيلة الحفظ:</b> ${esc(it.trick)}`; box.appendChild(t); }
+    } else {
+      box.innerHTML = `<div class="essay-en"><b>Model answer</b><br>${esc(it.en)}</div>`+
+        `<div class="beats"><div class="beat"><b>المعنى بالعربي:</b> ${esc(it.ans)}</div></div>`;
+    }
+  } else {
+    const b=document.createElement('button'); b.className='btn ghost'; b.textContent='Show the model answer';
+    b.onclick=()=>{ S.picks[it.id]='open'; renderQ(); save(); };
+    box.appendChild(b);
+  }
+  card.appendChild(box);
+}
+
+function finish(){
+  clearInterval(timerH);
+  S.done=true;
+  const all=S.queue.map(id=>DATA.items.find(i=>i.id===id)).filter(Boolean);
+  const essayN=all.filter(i=>i.k==='essay').length;
+  const graded=all.filter(i=>i.k!=='essay');
+  const total=graded.length||all.length;
+  let correct=0;
+  graded.forEach(it=>{
+    const p=S.picks[it.id];
+    if(it.k==='mcq'||it.k==='tf'){ if(p===it.ans) correct++; }
+    else if(it.k==='ord'){ if(Array.isArray(p)&&p.join(',')===it.ans.map(n=>n-1).join(',')) correct++; }
+    else if(it.k==='mat'){ if(p&&Object.keys(p).length===it.colA.length&&it.ans.every((a,i)=>p[i]===a)) correct++; }
+  });
+  const pct = Math.round(correct/total*100);
+  el('scoreBig').textContent = pct+'%';
+  el('scoreSub').textContent = `${correct} of ${total} correct · ${S.mode} mode`+(essayN?` · ${essayN} essays self-marked`:'');
+  const mot=el('mockMot'); if(mot) mot.classList.toggle('hidden', S.lec!=='mock');
+  const SHORT_DUAS=['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','رَبِّ زِدْنِي عِلْمًا','اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا'];
+  const sd=el('shortDua');
+  if(sd){
+    const m=/^lec(\d+)$/.exec(String(S.lec||''));
+    if(m){ sd.textContent=SHORT_DUAS[(parseInt(m[1],10)-1)%3]; sd.classList.remove('hidden'); }
+    else { sd.textContent=''; sd.classList.add('hidden'); }
+  }
+  const wl=el('wrongList'); wl.innerHTML='';
+  S.queue.forEach(id=>{
+    const it=DATA.items.find(i=>i.id===id); const p=S.picks[id];
+    let bad=false, you='—';
+    if(it.k==='mcq'||it.k==='tf'){ bad = p!==it.ans; you=p?(it.k==='mcq'?dispLetter(it,p):p):'—'; }
+    else if(it.k==='ord'){ bad = !(Array.isArray(p)&&p.join(',')===it.ans.map(n=>n-1).join(',')); you=Array.isArray(p)?p.join(','):'—'; }
+    else if(it.k==='mat'){ bad = !(p&&it.ans.every((a,i)=>p[i]===a)); you=p?Object.values(p).join(''):'—'; }
+    if(bad){
+      const d=document.createElement('div'); d.className='wrongitem';
+      d.innerHTML = `<div style="color:var(--muted);font-size:12px">${LEC[it.lec].en} · ${KINDNAME[it.k]}${it.pg?' · p. '+it.pg:''}</div>`+
+        `<div style="margin:4px 0">${esc(it.q)}</div>`+
+        `<div><b>Answer:</b> ${esc(it.k==='ord'?it.ans.join(' ← '):(it.k==='mat'?it.ans.join(' · '):(it.k==='mcq'?dispLetter(it,it.ans):(it.ans==='T'?'True':it.ans==='F'?'False':it.ans))))} · <span style="color:var(--muted)">you: ${esc(you)}</span></div>`;
+      wl.appendChild(d);
+    }
+  });
+  if(S.mode!=='exam') setScore(S.mode+':'+S.lec, pct);
+
+  const rc=el('retryCard'), rbtn=el('btnRetry'), rs=el('retrySub');
+  const wn = wrongCount(S.lec);
+  rc.classList.remove('hidden');
+  if(wn){
+    rbtn.disabled=false;
+    rbtn.textContent = `حل الأسئلة اللي غلطت فيها (${wn})`;
+    rs.textContent = S.lec==='all' ? 'من كل المحاضرات اللي حليتها' : 'من محاضرة ' + LEC[S.lec].ar;
+    rbtn.onclick = ()=> start('retry', S.lec);
+  } else {
+    rbtn.disabled=true;
+    rbtn.textContent = 'مفيش أسئلة غلطت فيها';
+    rs.textContent = 'كل اللي حليته هنا صح — مفيش حاجة تتكرر.';
+    rbtn.onclick = null;
+  }
+  const ac=el('ayahCard');
+  if(ac){
+    const li=DATA.lectures.findIndex(l=>l.id===S.lec);
+    const ay=AYAT[(li<0?0:li)%AYAT.length];
+    el('ayahText').textContent=ay.t; el('ayahCite').textContent=ay.c;
+    ac.classList.remove('hidden');
+  }
+  setBest(S.lec, pct); clearPos(S.lec);
+  show('result'); save();
+}
+
+el('btnBack').onclick=()=>{ clearInterval(timerH); show('home'); S.screen='home'; renderHome(); save(); };
+el('btnHome').onclick=()=>{ show('home'); renderHome(); };
+el('btnAgain').onclick=()=> start(S.mode, S.lec);
+el('btnAr').onclick=()=>{ const b=el('btnAr'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'); renderQ(); };
+el('btnTheme').onclick=()=>{ settings.theme = settings.theme==='dark'?'light':'dark'; applyTheme(); save(); };
+el('btnSound').onclick=()=>{ settings.sound=!settings.sound; el('btnSound').setAttribute('aria-pressed', settings.sound?'true':'false'); setSoundIcon(); save(); };
+
+const ICON = {
+  soundOn: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M19 6.3a8 8 0 0 1 0 11.4"/></svg>',
+  soundOff:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>',
+  moon:    '<svg viewBox="0 0 24 24"><path d="M20.5 13.2A8.3 8.3 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>',
+  sun:     '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>'
+};
+function setSoundIcon(){ el('btnSound').innerHTML = settings.sound ? ICON.soundOn : ICON.soundOff; }
+function fmtWrong(w){ return String(w).replace(/^([A-D])\s+«/, 'الخيار $1: «'); }
+
+function applyTheme(){ document.documentElement.dataset.theme = settings.theme; el('btnTheme').setAttribute('aria-pressed', settings.theme==='dark'?'true':'false'); el('btnTheme').innerHTML = settings.theme==='dark'? ICON.sun : ICON.moon; }
+el('btnResumeGo').onclick=()=>{ el('resumeModal').classList.add('hidden'); const r=pendResume; pendResume=null; if(r) resumeRound(r.p); };
+el('btnResumeNew').onclick=()=>{ el('resumeModal').classList.add('hidden'); const r=pendResume; pendResume=null; if(r){ clearPos(r.p.lec); start(r.mode, r.p.lec); } };
+el('btnResumeBack').onclick=()=>{ el('resumeModal').classList.add('hidden'); pendResume=null; };
+el('btnSaveImg').onclick=()=>{
+  const c=document.createElement('canvas'); c.width=1080; c.height=1080; const x=c.getContext('2d');
+  x.fillStyle='#1f4d3d'; x.fillRect(0,0,1080,1080);
+  x.fillStyle='#fff'; x.font='700 54px system-ui,sans-serif'; x.fillText('Amour', 70, 120);
+  x.font='400 30px system-ui,sans-serif'; x.fillText('English Grammar', 70, 175);
+  x.font='800 190px system-ui,sans-serif'; x.fillText(el('scoreBig').textContent, 70, 480);
+  x.font='400 34px system-ui,sans-serif'; x.fillText(el('scoreSub').textContent, 70, 560);
+  x.fillStyle='rgba(255,255,255,.75)'; x.font='400 26px system-ui,sans-serif';
+  x.fillText(new Date().toLocaleDateString(), 70, 980);
+  const a=document.createElement('a'); a.download='amoura-result.png'; a.href=c.toDataURL('image/png'); a.click();
+};
+
+load(); applyTheme(); setSoundIcon(); buildIndex(); renderHome();
+/* inline data: nothing to fetch */
+
+
+</script>
+</body>
+    </html>
