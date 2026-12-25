@@ -293,6 +293,7 @@ function beep(ok){
 
 function pageLabel(p){
   const t = String(p).trim();
+  if(!/\d/.test(t)) return t;
   if(t.startsWith('قبل صفحة')) return 'before p. ' + t.replace('قبل صفحة','').trim();
   return /[-,]/.test(t) ? 'pp. ' + t : 'p. ' + t;
 }
@@ -355,7 +356,7 @@ function renderHome(){
   });
   const all=document.createElement('button'); all.className='lec'; all.dataset.lec='all';
   const bpa = bestOf('all');
-  all.innerHTML = `<span class="no">Σ</span><span class="t"><b>All lectures</b><small>every theory lecture that is ready, in book order</small></span>`+
+  all.innerHTML = `<span class="no">Σ</span><span class="t"><b>All lectures</b><small>every section on this page, grammar then conversations</small></span>`+
     (bpa?`<span class="best" dir="rtl">أفضل ${bpa}%</span>`:'')+`<span class="c">${DATA.items.filter(i=>CORE(i.lec)).length}</span>`;
   all.onclick = ()=> openLecture(activeMode, 'all');
   list.appendChild(all);
