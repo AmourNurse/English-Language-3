@@ -528,12 +528,26 @@ function renderQ(){
   next.focus({preventScroll:true});
 }
 
-function beatsHtml(it, ansHtml, wrongText){
+function pickLabel(it, picked){
+  if(picked===undefined) return '';
+  if(it.k==='tf') return picked==='T' ? 'صح (True)' : 'غلط (False)';
+  if(it.opts && it.opts.length) return it.opts['ABCD'.indexOf(picked)] || picked;
+  return String(picked);
+}
+function beatsHtml(it, ansHtml){
+  const picked = S.picks[it.id];
+  const wrongPick = (picked!==undefined && picked!==it.ans);
   let h = '<div class="beats">';
   h += `<div class="beat"><b>الإجابة الصحيحة:</b><span class="ansbox">${ansHtml}</span></div>`;
+  if(wrongPick){
+    h += `<div class="beat"><b>انت اخترت:</b> ${esc(pickLabel(it, picked))}</div>`;
+    const mine = (it.wopt && it.wopt[picked]) ? it.wopt[picked] : dispWrong(it);
+    if(mine) h += `<div class="beat w"><b>ليه ده غلط:</b> ${esc(fmtWrong(mine))}</div>`;
+  } else {
+    const wt = dispWrong(it);
+    if(wt) h += `<div class="beat w"><b>أهم خيار غلط:</b> ${esc(fmtWrong(wt))}</div>`;
+  }
   if(it.why) h += `<div class="beat"><b>ليه دي صح:</b> ${esc(it.why)}</div>`;
-  const wt = (wrongText===undefined ? it.wrong : wrongText);
-  if(wt) h += `<div class="beat w"><b>أهم خيار غلط:</b> ${esc(fmtWrong(wt))}</div>`;
   h += '</div>';
   return h;
 }
@@ -579,7 +593,7 @@ function renderMcq(card, it){
     card.appendChild(b);
   });
   if(answered){
-    const w=document.createElement('div'); w.innerHTML=beatsHtml(it, dispLetter(it, it.ans), dispWrong(it)); card.appendChild(w);
+    const w=document.createElement('div'); w.innerHTML=beatsHtml(it, dispLetter(it, it.ans)); card.appendChild(w);
   }
 }
 
